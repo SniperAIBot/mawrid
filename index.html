@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAWRID Global Procurement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident trade house, plain and direct
+   IDEA: a cargo manifest — every page reads like a clear shipping document
+   PICTURE: a port scene, ship + crane + truck on one route into Iraq
+   COLOUR and TYPE: brand navy dominant, white support, orange accent; Vazirmatn (Arabic, Kurdish, Latin)
+   LAYOUT: full-width navy bands, white content bands, one column forms */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1830);--ink:light-dark(#0e2240,#eef2f8);--mut:light-dark(#4a5a72,#a9b7cc);--card:light-dark(#f2f4f7,#13274a);--line:light-dark(#d5dce6,#25406b);--navy:#0e2240;--navy2:#16325c;--or:#f28c28;--or-ink:light-dark(#b45309,#f6a65a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--or-ink)}.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:10px;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn-or{background:var(--or);color:#0e2240}.btn-wa{background:#25d366;color:#0b2b17}.btn-wa:hover{background:#1fbe5b}
+.fwa{position:fixed;bottom:18px;right:18px;z-index:20;width:48px;height:48px;border-radius:50%;background:rgba(37,211,102,.72);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:background .2s}.fwa:hover,.fwa.drag{background:#25d366}.fwa.drag{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.35)}.fwa svg{pointer-events:none;width:24px;height:24px}.btn-gh{background:transparent;color:#fff;border:2px solid #fff}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #25406b}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo i{width:42px;height:42px;background:var(--or);border-radius:10px;display:grid;place-items:center}
+.logo b{font-size:22px;letter-spacing:2px;font-weight:900;direction:ltr}.logo small{display:block;font-size:12px;color:#c9d3e3;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
+nav a{color:#dce3ee;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--navy2);color:#fff;box-shadow:inset 0 -3px 0 var(--or)}
+.lang{display:flex;gap:4px}.lang button{min-height:40px;min-width:44px;border:1px solid #3a5784;background:transparent;color:#fff;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:800}
+.mb{display:none;min-width:44px;min-height:44px;border:1px solid #3a5784;border-radius:10px;background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:760px){
+.hd{flex-wrap:nowrap;gap:8px;padding:8px 14px}.logo{flex:1;gap:8px}.logo i{width:36px;height:36px}.logo b{font-size:18px}.logo small{font-size:11px}
+.lang{gap:3px}.lang button{min-width:38px;min-height:38px;font-size:13px;padding:0 4px}.mb{display:inline-flex;order:3}
+#mnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;background:#0e2240;padding:8px 14px 14px;border-bottom:1px solid #25406b;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+header.open #mnav{display:flex}#mnav a{padding:12px;font-size:16px}
+.hero.band{padding-block:28px 36px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;padding-top:16px}.stats b{font-size:22px}.stats span{font-size:12px;line-height:1.35}
+}
+@media(max-width:380px){.logo small{display:none}}
+</style>
+<header>
+<div class="hd">
+  <a class="logo" href="#home" aria-label="MAWRID">
+    <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e2240" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i>
+    <span><b>MAWRID</b><small data-k="tag">مَورِد للتوريد العالمي</small></span>
+  </a>
+  <nav aria-label="main" id="mnav">
+    <a href="#home" data-k="n1">الرئيسية</a><a href="#catalog" data-k="n7">الكتالوج</a><a href="#services" data-k="n2">خدماتنا</a><a href="#sectors" data-k="n3">القطاعات</a><a href="#how" data-k="n4">كيف نعمل والدفع</a><a href="#quote" data-k="n5">طلب عرض سعر</a><a href="#about" data-k="n6">من نحن وتواصل</a>
+  </nav>
+  <button class="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ar" aria-pressed="true">عربي</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ku" aria-pressed="false">کوردی</button></div>
+</div>
+</header>
+
+<main>
+<style>
+.pg[hidden]{display:none}
+.hero{background:radial-gradient(900px 480px at 18% 38%,rgba(242,140,40,.12),transparent 62%),radial-gradient(700px 400px at 95% 0%,rgba(60,110,180,.25),transparent 60%),linear-gradient(160deg,#071327 0%,#0e2240 55%,#12294d 100%);color:#fff;border-bottom:1px solid rgba(242,140,40,.35)}.hero.band{padding-block:clamp(40px,6vw,88px)}
+.stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}.stats div{display:grid}.stats b{font-size:26px;font-weight:900;color:#fff;line-height:1.1}.stats span{font-size:13px;color:#a9b7cc;letter-spacing:.3px}@media(max-width:760px){.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stats b{font-size:21px}.stats span{font-size:11.5px;line-height:1.35}.hero .scene{margin-inline:-8px;width:calc(100% + 16px)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(20px,3vw,40px);align-items:center;max-width:1400px}.hero .scene{width:108%;margin-inline-end:-4%}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:900}.hero h1 span{display:block;color:var(--or)}
+.hero p{font-size:18px;color:#dce3ee;max-width:60ch;margin:16px 0 24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.scene{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{background:var(--navy2);border-radius:999px;padding:4px 14px;font-size:14px;color:#dce3ee}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.h2{font-size:clamp(26px,3vw,36px);font-weight:900;margin-bottom:8px}.lead{color:var(--mut);max-width:70ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:22px}.card h3{font-size:19px;font-weight:800;margin:10px 0 6px}.card p{margin:0;color:var(--mut);font-size:15px}
+.card svg{color:var(--or-ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.steps li{counter-increment:s;border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.steps li::before{content:counter(s);grid-row:span 2;font-size:34px;font-weight:900;color:var(--or-ink);line-height:1}
+.steps b{font-size:17px}.steps span{color:var(--mut);font-size:15px}
+.cta{background:var(--or);color:#0e2240}.cta .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(22px,2.6vw,30px);font-weight:900}.cta .btn{background:var(--navy);color:#fff}
+.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+</style>
+
+<section class="pg" id="p-home">
+  <div class="hero band"><div class="wrap">
+    <div>
+      <h1><span data-k="h1a" style="color:#fff">من أي مصنع بالعالم…</span><span data-k="h1b">إلى موقع مشروعك بالعراق</span></h1>
+      <p data-k="hp">نورّد المعدات والمواد للشركات الهندسية والكهربائية والإنشائية وشركات النفط والتجار. نبحث عن المصنع، نفاوض، ندفع للمجهز، نفحص، نشحن ونخلّص لحد ما توصل البضاعة لموقعك.</p>
+      <div class="ctas"><a class="btn btn-or" href="#catalog" data-k="c3">تصفّح الكتالوج</a><a class="btn btn-gh" href="#quote" data-k="c1">اطلب عرض سعر</a></div>
+      <div class="stats"><div><b>6</b><span data-k="st1">قطاعات صناعية</span></div><div><b>156</b><span data-k="st2">نوع منتج بالكتالوج</span></div><div><b>23</b><span data-k="st3">بلد منشأ</span></div><div><b data-k="st4b">3</b><span data-k="st4">بري · بحري · جوي</span></div></div>
+    </div>
+    <svg class="scene" viewBox="0 0 600 340" style="direction:ltr;overflow:visible" role="img" aria-label="MAWRID sources from suppliers in Europe, Turkey, China, Asia and the GCC, ships by road, sea and air, clears customs in Iraq and supplies oil and gas, construction, electrical, engineering, mechanical and spare parts sectors"><defs><radialGradient id="ng" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#21416f"/><stop offset="1" stop-color="#0d2140"/></radialGradient><radialGradient id="og" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb15e"/><stop offset="1" stop-color="#d9711a"/></radialGradient><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f28c28" stop-opacity=".15"/><stop offset=".5" stop-color="#f28c28" stop-opacity=".8"/><stop offset="1" stop-color="#f28c28" stop-opacity=".15"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#f28c28" stroke-width="1.6"/></marker></defs>
+<style>.scene text{font:700 11.5px Vazirmatn,system-ui,sans-serif;fill:#fff;letter-spacing:1.6px}.scene .sm{font-weight:400;font-size:10.5px;fill:#9fb0c8;letter-spacing:.3px}.scene .gd{fill:#f6a65a;font-size:10px;letter-spacing:3px}.mv{animation:mv 5s cubic-bezier(.5,0,.5,1) infinite}@keyframes mv{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(404px);opacity:0}}</style><path d="M98 74H160" stroke="#f28c28" stroke-opacity=".7" stroke-width="1.3" marker-end="url(#ah)"/><path d="M246 74H290" stroke="#f28c28" stroke-opacity=".7" stroke-width="1.3" marker-end="url(#ah)"/><path d="M430 74H500" stroke="#f28c28" stroke-opacity=".7" stroke-width="1.3" marker-end="url(#ah)"/><circle class="mv" cx="96" cy="74" r="3.2" fill="#fff"/><circle cx="60" cy="74" r="33" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(45.0 59.0) scale(1.25)" d="M2 21h20M4 21V11l5 3V11l5 3V7h4l1 14" fill="none" stroke="#f6a65a" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="134" text-anchor="middle">SUPPLIERS</text><text class="sm" x="60" y="151" text-anchor="middle">Europe · Turkey</text><text class="sm" x="60" y="165" text-anchor="middle">China · Asia · GCC</text><circle cx="200" cy="74" r="44" fill="#f28c28" opacity=".22" filter="url(#gl)"/><circle cx="200" cy="74" r="42" fill="none" stroke="#f28c28" stroke-opacity=".35"/><circle cx="200" cy="74" r="33" fill="url(#og)" stroke="#ffc58a" stroke-width="1.2"/><path transform="translate(185.0 59.0) scale(1.25)" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="#0e2240" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="134" text-anchor="middle">MAWRID</text><text class="sm" x="200" y="151" text-anchor="middle">Sourcing · Payment</text><text class="sm" x="200" y="165" text-anchor="middle">Inspection</text><rect x="294" y="47" width="132" height="54" rx="27" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(315.0 62.0) scale(1.0)" d="M1 6h13v10H1zM14 9h5l4 4v3h-9M5 19a2 2 0 1 0 0-4a2 2 0 1 0 0 4zM18 19a2 2 0 1 0 0-4a2 2 0 1 0 0 4z" fill="none" stroke="#f6a65a" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(348.0 62.0) scale(1.0)" d="M2 15h20l-3 6H5zM6 15V8h9v7M15 11h4v4" fill="none" stroke="#f6a65a" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(382.0 62.0) scale(1.0) rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="none" stroke="#f6a65a" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/><text x="360" y="134" text-anchor="middle">ROAD · SEA · AIR</text><text class="sm" x="360" y="151" text-anchor="middle">FTL · FCL · Air freight</text><circle cx="540" cy="74" r="42" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="540" cy="74" r="33" fill="#ffffff" stroke="#f28c28" stroke-width="1.2"/><path transform="translate(525.0 59.0) scale(1.25)" d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6z" fill="none" stroke="#0e2240" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="134" text-anchor="middle">IRAQ</text><text class="sm" x="540" y="151" text-anchor="middle">ASYCUDA clearance</text><path d="M540 160V214" stroke="#f28c28" stroke-opacity=".6" stroke-width="1.2"/><path d="M60 214H218M382 214H540" stroke="#35557f" stroke-width="1.2"/><text class="gd" x="300" y="218" text-anchor="middle">SECTORS WE SERVE</text><path d="M60 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="60" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(47.4 263.4) scale(1.05)" d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">OIL &amp; GAS</text><path d="M156 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="156" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(143.4 263.4) scale(1.05)" d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="156" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">CONSTRUCTION</text><path d="M252 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="252" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(239.4 263.4) scale(1.05)" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="252" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">ELECTRICAL</text><path d="M348 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="348" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(335.4 263.4) scale(1.05)" d="M12 13m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 13l3-4M12 5V3" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="348" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">ENGINEERING</text><path d="M444 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="444" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(431.4 263.4) scale(1.05)" d="M19.25 10.53L22.11 10.68L22.11 13.32L19.25 13.47L18.17 16.09L20.09 18.22L18.22 20.09L16.09 18.17L13.47 19.25L13.32 22.11L10.68 22.11L10.53 19.25L7.91 18.17L5.78 20.09L3.91 18.22L5.83 16.09L4.75 13.47L1.89 13.32L1.89 10.68L4.75 10.53L5.83 7.91L3.91 5.78L5.78 3.91L7.91 5.83L10.53 4.75L10.68 1.89L13.32 1.89L13.47 4.75L16.09 5.83L18.22 3.91L20.09 5.78L18.17 7.91ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="444" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">MECHANICAL</text><path d="M540 214V245" stroke="#35557f" stroke-width="1.2" marker-end="url(#ah)"/><circle cx="540" cy="276" r="28" fill="url(#ng)" stroke="#35557f" stroke-width="1.2"/><path transform="translate(527.4 263.4) scale(1.05)" d="M19.79 16.50L12.00 21.00L4.21 16.50L4.21 7.50L12.00 3.00L19.79 7.50ZM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6z" fill="none" stroke="#f6a65a" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="324" text-anchor="middle" style="font-size:9.5px;letter-spacing:1.2px;fill:#dce3ee">SPARE PARTS</text></svg>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 class="h2" data-k="sh">القطاعات اللي نخدمها</h2>
+    <p class="lead" data-k="sl">نتعامل مع المواصفات الفنية بدقة، ونطلب شهادات المنشأ والفحص من المصنع.</p>
+    <div class="grid">
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3 data-k="s1">نفط وغاز</h3><p data-k="s1d">صمامات، أنابيب، فلنجات، معدات سلامة وقطع غيار.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><h3 data-k="s2">إنشاءات</h3><p data-k="s2d">حديد، رافعات، مولدات، مضخات ومواد عزل.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3 data-k="s3">كهرباء</h3><p data-k="s3d">كابلات، محولات، لوحات توزيع، قواطع وإنارة.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><h3 data-k="s4">هندسة</h3><p data-k="s4d">أجهزة قياس وفحص ومعدات خاصة بالمشاريع.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2 class="h2" data-k="wh">ليش MAWRID؟</h2>
+    <div class="grid">
+      <div class="card"><h3 data-k="w1">سعر واضح ومكتوب</h3><p data-k="w1d">عرض سعر رسمي للمادة، وعرض منفصل للشحن والكمرك.</p></div>
+      <div class="card"><h3 data-k="w2">دفع على مراحل*</h3><p data-k="w2d">دفعة مقدمة للمادة، والشحن والكمرك بعد موافقتك فقط.<br><small style="font-size:13px">* حسب شروط المصنع أو المجهز في بلد المنشأ.</small></p></div>
+      <div class="card"><h3 data-k="w3">خبرة بالشحن للعراق</h3><p data-k="w3d">شحن بري (شاحنة كاملة) وبحري (حاوية كاملة) وجوي للطلبات المستعجلة، من تركيا وأوروبا والصين وآسيا والخليج.</p></div>
+      <div class="card"><h3 data-k="w4">متابعة لحد التسليم</h3><p data-k="w4d">تحديثات منتظمة عن التصنيع والشحن والتخليص.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="pg" id="p-catalog" hidden>
+<style>
+.flt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:12px}@media(max-width:700px){.flt{grid-template-columns:minmax(0,1fr)}}
+.flt input,.flt select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.cnt{color:var(--mut);font-size:14px;margin:0 0 14px}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pc{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pc .ic{width:56px;height:56px;border-radius:14px;background:#0e2240;display:grid;place-items:center;flex:none}
+.pc .hd2{display:flex;gap:12px;align-items:center}.pc h3{font-size:18px;font-weight:800;margin:0}.pc .sec2{font-size:13px;color:var(--mut)}
+.pc .lb{font-size:13px;font-weight:700;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.spec{font-size:13.5px;direction:ltr;text-align:start;unicode-bidi:plaintext;margin:0;color:var(--ink)}
+.org span{background:#0e2240;color:#fff;border-color:#0e2240}
+.pc .btn{margin-top:auto;justify-content:center;min-height:44px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 6px;font-weight:700}.crumb button{background:none;border:0;font:inherit;color:var(--or-ink);cursor:pointer;min-height:40px;padding:0 4px;text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:18px;font:inherit;color:var(--ink);cursor:pointer}
+.tile:hover{border-color:var(--or)}.tile .ic{width:54px;height:54px;border-radius:14px;background:#0e2240;display:grid;place-items:center}.tile b{font-size:19px;font-weight:800}.tile span{font-size:14px;color:var(--mut)}
+#qd{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink)}#qd::backdrop{background:rgba(14,34,64,.6)}#qd form{display:grid;gap:12px;padding:22px}#qd h2{font-size:22px;font-weight:900}#qd pre{white-space:pre-wrap;margin:0;background:var(--card);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}#qd label{display:grid;gap:6px;font-weight:600}#qd textarea,#qd input{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}#qd textarea{min-height:120px;resize:vertical}.pc.cust{border:2px dashed var(--or);background:transparent;justify-content:center}
+.hot-h{grid-column:1/-1;font-size:22px;font-weight:900;margin:18px 0 0}.tile .hot{background:var(--or);color:#0e2240;font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px}
+.tile.big{background:#0e2240;color:#fff}.tile.big span{color:#c9d3e3}.tile.big .ic{background:#16325c}.tile.big b{font-size:22px}
+.opt button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#0e2240;font-weight:700}
+</style>
+  <div class="band"><div class="wrap">
+    <h1 class="h2" data-k="n7">الكتالوج</h1>
+    <p class="lead" data-k="kl">تصفّح المنتجات اللي نوردها، موديلاتها الشائعة ومواصفاتها، والبلدان اللي ممكن نجيبها منها. اختار المنتج واطلب عرض سعر، وإحنا نلكالك أفضل مصنع.</p>
+    <div class="flt">
+      <input id="k-q" type="search" data-kp="kq" placeholder="ابحث عن منتج… مثل صمام، كابل، مولدة" aria-label="search">
+      <select id="k-o" aria-label="origin"></select>
+    </div>
+    <nav class="crumb" id="k-c" aria-label="breadcrumb"></nav>
+    <p class="cnt" id="k-n"></p>
+    <div class="cat" id="k-g"></div>
+    <dialog id="qd" aria-labelledby="qd-h">
+      <form method="dialog" id="qd-f">
+        <h2 id="qd-h" data-k="qdh">طلب عرض سعر</h2>
+        
+        <label><span data-k="qdt">طلبك (عدّل أو أضف أي تفاصيل)</span><textarea id="qd-txt" data-kp="qdp" placeholder="مثال: مضخة طاردة مركزية 100 م³/ساعة، ضغط 8 بار، للمياه الصناعية، مع محرك 22 كيلوواط"></textarea></label>
+        <div class="row2"><label><span data-k="qdq">الكمية</span><input id="qd-qty"></label><label><span data-k="qdn">الاسم / الشركة</span><input id="qd-nm" autocomplete="organization"></label></div>
+        <p class="cnt" style="margin:0" data-k="qdnote">راح تنفتح رسالة واتساب جاهزة، وتكدر تعدّلها قبل الإرسال.</p>
+        <div class="ctas"><a class="btn btn-or" id="qd-wa" href="#" data-k="fw">أرسل عبر واتساب</a><button class="btn" type="submit" value="close" style="background:var(--card);color:var(--ink)" data-k="qdc">إلغاء</button></div>
+      </form>
+    </dialog>
+    <p class="cnt" style="margin-top:20px" data-k="kn">الرسومات توضيحية. البلدان المذكورة مصادر توريد شائعة للمنتج، والمصنع والسعر يتحددون حسب طلبك ومواصفاتك.</p>
+  </div></div>
+</section>
+
+<section class="pg" id="p-services" hidden>
+  <div class="band"><div class="wrap">
+    <h1 class="h2" data-k="n2">خدماتنا</h1>
+    <p class="lead" data-k="svl">خدمة توريد متكاملة: تحدد المادة، ونتولى كل شي من المصنع لحد موقعك.</p>
+    <div class="grid">
+      <div class="card"><h3 data-k="v1">البحث عن المصنع والمجهز</h3><p data-k="v1d">نبحث عن 2–3 مصانع أو مجهزين موثوقين لكل طلب ونقارن الجودة والسعر ومدة التجهيز.</p></div>
+      <div class="card"><h3 data-k="v2">التفاوض وعرض السعر</h3><p data-k="v2d">نفاوض على السعر وشروط التسليم ونرسل لك عرض سعر رسمي (Proforma) بالمواصفات والكمية والمدة.</p></div>
+      <div class="card"><h3 data-k="v3">الدفع للمجهز</h3><p data-k="v3d">بعد استلام الدفعة المقدمة منك، نحوّل للمصنع ونتابع بدء التصنيع أو التجهيز.</p></div>
+      <div class="card"><h3 data-k="v4">الفحص والمستندات</h3><p data-k="v4d">صور وفيديو قبل الشحن، وشهادة منشأ وشهادات فحص، وشركة فحص مستقلة عند الطلب.</p></div>
+      <div class="card"><h3 data-k="v5">الشحن البري والبحري والجوي</h3><p data-k="v5d">شاحنة كاملة (FTL) من تركيا وأوروبا والخليج، وحاوية كاملة (FCL) من الصين وجنوب شرق آسيا وأوروبا، وشحن جوي للقطع والطلبات المستعجلة.</p></div>
+      <div class="card"><h3 data-k="v6">التخليص والتسليم</h3><p data-k="v6d">نساعدك في تخليص البضاعة كمركياً حسب متطلبات نظام الأسيكودا (ASYCUDA) في العراق، ونجهّز المستندات المطلوبة مع المصنع من البداية، ثم التوصيل لمخزنك أو موقع المشروع.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="pg" id="p-sectors" hidden>
+<style>.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.sec ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut)}</style>
+  <div class="band"><div class="wrap">
+    <h1 class="h2" data-k="n3">القطاعات</h1>
+    <p class="lead" data-k="sel">أمثلة على المواد اللي نوردها. إذا مادتك مو بالقائمة، أرسلها ونبحث عنها.</p>
+    <div class="sec">
+      <div class="card"><h3 data-k="s1">نفط وغاز</h3><ul data-k="s1l"><li>صمامات وفلنجات ووصلات</li><li>أنابيب فولاذية حسب المعيار المطلوب</li><li>معدات ومستلزمات السلامة</li><li>مضخات وقطع غيار</li></ul></div>
+      <div class="card"><h3 data-k="s2">إنشاءات</h3><ul data-k="s2l"><li>حديد ومقاطع معدنية</li><li>رافعات ومعدات موقع</li><li>مولدات ومضخات</li><li>مواد عزل وتشطيب</li></ul></div>
+      <div class="card"><h3 data-k="s3">كهرباء</h3><ul data-k="s3l"><li>كابلات وأسلاك</li><li>محولات ولوحات توزيع</li><li>قواطع ومفاتيح</li><li>إنارة صناعية وخارجية</li></ul></div>
+      <div class="card"><h3 data-k="s4">هندسة</h3><ul data-k="s4l"><li>أجهزة قياس وفحص</li><li>معدات مختبرات</li><li>معدات خاصة بالمشاريع</li><li>قطع غيار لمكائن محددة</li></ul></div>
+      <div class="card"><h3 data-k="s5">تجار وموزعون</h3><ul data-k="s5l"><li>بضاعة بكميات للبيع</li><li>استيراد بدون سفر أو حساب بالخارج</li><li>تجميع من أكثر من مجهز بشحنة وحدة</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="pg" id="p-how" hidden>
+<style>.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:8px}.pay .card{border-top:4px solid var(--or)}</style>
+  <div class="band"><div class="wrap">
+    <h1 class="h2" data-k="n4">كيف نعمل والدفع</h1>
+    <p class="lead" data-k="hl">ست خطوات واضحة، وموافقتك المكتوبة قبل كل مرحلة.</p>
+    <ol class="steps">
+      <li><b data-k="t1">ترسل الطلب والمواصفات</b><span data-k="t1d">عبر الواتساب أو نموذج الطلب: المادة، المواصفات، الكمية، موعد التسليم.</span></li>
+      <li><b data-k="t2">نرسل عرض سعر المادة</b><span data-k="t2d">بعد مقارنة 2–3 مصانع، مع مدة التجهيز وشروط التسليم.</span></li>
+      <li><b data-k="t3">دفعة مقدمة وبدء التجهيز</b><span data-k="t3d">توافق وتدفع الدفعة المقدمة، ونحوّلها للمصنع.</span></li>
+      <li><b data-k="t4">عرض الشحن والكمرك</b><span data-k="t4d">نرسله منفصلاً، وما نشحن إلا بعد موافقتك عليه.</span></li>
+      <li><b data-k="t5">فحص قبل الشحن</b><span data-k="t5d">صور وفيديو ومستندات المصنع، وفحص مستقل عند الطلب.</span></li>
+      <li><b data-k="t6">تخليص وتسليم</b><span data-k="t6d">نساعدك في التخليص الكمركي حسب متطلبات الأسيكودا (ASYCUDA) في العراق، والتوصيل للمخزن أو الموقع مع كل الأوراق.</span></li>
+    </ol>
+    <h2 class="h2" style="margin-top:40px" data-k="ph">شروط الدفع</h2>
+    <div class="pay">
+      <div class="card"><h3 data-k="p1">الدفعة المقدمة</h3><p data-k="p1d">نسبة من قيمة المادة تُدفع عند تأكيد الطلب، وتُحدد بعرض السعر حسب المصنع.</p></div>
+      <div class="card"><h3 data-k="p2">الشحن والكمرك</h3><p data-k="p2d">تُدفع بعد موافقتك على العرض المنفصل، وقبل الشحن أو عند الوصول حسب الاتفاق.</p></div>
+      <div class="card"><h3 data-k="p3">الطلبات الكبيرة</h3><p data-k="p3d">نقبل الاعتماد المستندي (LC) للشركات، لحماية الطرفين.</p></div>
+      <div class="card"><h3 data-k="p4">كل شي مكتوب</h3><p data-k="p4d">عرض سعر رسمي وعقد مختصر يوضح المواصفات والمدة والمسؤوليات.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="pg" id="p-quote" hidden>
+<style>
+.qf{max-width:720px;display:grid;gap:16px}.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600}input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}.req{color:var(--or-ink)}
+.out{background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}.out pre{white-space:pre-wrap;margin:0;font:inherit;font-size:15px}
+.err{color:#c2410c;font-weight:700;margin:0}
+</style>
+  <div class="band"><div class="wrap">
+    <h1 class="h2" data-k="n5">طلب عرض سعر</h1>
+    <p class="lead" data-k="ql">املأ الطلب، ويتجهز لك رسالة واتساب جاهزة ترسلها لنا. نرد بعرض سعر خلال 48 ساعة عمل.</p>
+    <form class="qf" id="qf" novalidate>
+      <div class="row2">
+        <label><span><span data-k="f1">الاسم</span> <span class="req">*</span></span><input id="f-name" autocomplete="name" required></label>
+        <label><span data-k="f2">الشركة</span><input id="f-co" autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label><span><span data-k="f3">رقم الهاتف</span> <span class="req">*</span></span><input id="f-ph" type="tel" autocomplete="tel" dir="ltr" required></label>
+        <label><span data-k="f4">المدينة</span><input id="f-city"></label>
+      </div>
+      <label><span data-k="f5">القطاع</span><select id="f-sec"><option data-k="s1">نفط وغاز</option><option data-k="s2">إنشاءات</option><option data-k="s3">كهرباء</option><option data-k="s4">هندسة</option><option data-k="s5">تجار وموزعون</option><option data-k="fo">أخرى</option></select></label>
+      <label><span><span data-k="f6">المادة والمواصفات</span> <span class="req">*</span></span><textarea id="f-items" data-kp="f6p" placeholder="مثال: صمام كروي 4 إنج، ضغط 300، فولاذ كاربوني، API 6D" required></textarea></label>
+      <div class="row2">
+        <label><span data-k="f7">الكمية</span><input id="f-qty"></label>
+        <label><span data-k="f8">موعد التسليم المطلوب</span><input id="f-date" type="date"></label>
+      </div>
+      <label><span data-k="f9">بلد المنشأ المفضل (إن وجد)</span><input id="f-org"></label>
+      <p class="err" id="qerr" hidden data-k="fe">رجاءً املأ الاسم ورقم الهاتف والمادة.</p>
+      <button class="btn btn-or" type="submit" data-k="fs">جهّز رسالة الطلب</button>
+    </form>
+    <div class="out" id="qout" hidden style="margin-top:20px;max-width:720px">
+      <pre id="qtxt"></pre>
+      <div class="ctas"><a class="btn btn-or" id="qwa" href="#" data-k="fw">أرسل عبر واتساب</a><button class="btn" type="button" id="qcp" style="background:var(--navy);color:#fff" data-k="fc">نسخ النص</button></div>
+      <p style="margin:0;color:var(--mut);font-size:14px"><span data-k="fn">أو أرسل النص يدوياً على الرقم</span> <span class="num">+964 776 094 5429</span></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="pg" id="p-about" hidden>
+<style>.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}.ct dt{font-weight:800;margin-top:12px}.ct dd{margin:0;color:var(--mut)}</style>
+  <div class="band"><div class="wrap ab">
+    <div>
+      <h1 class="h2" data-k="n6">من نحن وتواصل</h1>
+      <p data-k="a1">MAWRID شركة توريد مقرها أربيل، العراق. نربط الشركات العراقية بالمصانع والمجهزين في أوروبا وتركيا والصين وجنوب شرق آسيا والخليج.</p>
+      <p data-k="a2">نعتمد على خبرة عملية في الشحن البري والبحري والجوي إلى العراق: الشاحنات الكاملة من تركيا وأوروبا والخليج، والحاويات الكاملة من الصين وآسيا وأوروبا، والشحن الجوي للطلبات المستعجلة. هذا يعني إننا نعرف التكلفة الحقيقية والمدة الحقيقية قبل ما نعطيك السعر.</p>
+      <p data-k="a3">هدفنا بسيط: تحصل على المادة الصحيحة، بالسعر المتفق عليه، بالموعد المكتوب.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:22px;font-weight:900" data-k="ch">تواصل معنا</h2>
+      <dl class="ct">
+        <dt data-k="cw">واتساب واتصال</dt><dd><a class="num" href="https://wa.me/9647760945429">+964 776 094 5429</a></dd>
+        <dt data-k="ce">البريد الإلكتروني</dt><dd data-k="ced">يُضاف قريباً</dd>
+        <dt data-k="cl">الموقع</dt><dd data-k="cld">أربيل، إقليم كوردستان، العراق</dd>
+        <dt data-k="cs">ساعات العمل</dt><dd data-k="csd">الأحد – الخميس</dd>
+      </dl>
+      <a class="btn btn-or" style="margin-top:16px" href="https://wa.me/9647760945429" data-k="c2">واتساب مباشر</a>
+    </div>
+  </div></div>
+</section>
+
+<div class="cta band"><div class="wrap"><h2 data-k="bh">عندك قائمة مواد (BOQ)؟ أرسلها وخذ تسعيرة.</h2><a class="btn" href="#quote" data-k="c1">اطلب عرض سعر</a></div></div>
+</main>
+<a class="fwa" href="https://wa.me/9647760945429" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<style>footer{background:var(--navy);color:#c9d3e3;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}</style>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 MAWRID — <span data-k="tag">مَورِد للتوريد العالمي</span></span><span><span data-k="cld">أربيل، إقليم كوردستان، العراق</span> · <span class="num">+964 776 094 5429</span></span></div></footer>
+
+<script>
+{
+const T={
+en:{tag:"Global Procurement",c4:"Chat with us directly",st1:"Industrial sectors",st2:"Product types in the catalog",st3:"Source countries",st4:"Road · Sea · Air",qdh:"Request a quote",qdt:"Your request (edit or add any details)",qdp:"e.g. Centrifugal pump 100 m³/h, 8 bar head, industrial water, 22 kW motor",qdq:"Quantity",qdn:"Name / company",qdnote:"A ready WhatsApp message will open; you can edit it before sending.",qdc:"Cancel",n7:"Catalog",c3:"Browse the catalog",kl:"Browse the products we supply, their common models and specs, and the countries we can source them from. Pick a product and request a quote; we find the best factory for you.",kq:"Search a product… e.g. valve, cable, generator",kn:"Drawings are illustrative. The countries listed are common sourcing origins for the product; the factory and price are set by your request and specifications.",n1:"Home",n2:"Services",n3:"Sectors",n4:"How we work & payment",n5:"Request a quote",n6:"About & contact",
+h1a:"From any factory in the world…",h1b:"to your project site in Iraq",hp:"We source equipment and materials for engineering, electrical, construction and oil & gas companies and traders. We find the factory, negotiate, pay the supplier, inspect, ship and clear customs until it reaches your site.",
+c1:"Request a quote",c2:"WhatsApp us",o1:"Europe",o2:"Turkey",o3:"China",o4:"South East Asia",o5:"GCC",
+sh:"Sectors we serve",sl:"We handle technical specifications precisely and ask factories for certificates of origin and inspection.",
+s1:"Oil & gas",s1d:"Valves, pipes, flanges, safety equipment and spare parts.",s2:"Construction",s2d:"Steel, cranes, generators, pumps and insulation.",s3:"Electrical",s3d:"Cables, transformers, switchboards, breakers and lighting.",s4:"Engineering",s4d:"Measuring and testing devices and project-specific equipment.",s5:"Traders & distributors",
+wh:"Why MAWRID?",w1:"Clear written pricing",w1d:"A formal quote for the goods and a separate one for freight and customs.",w2:"Staged payment*",w2d:"An advance for the goods; freight and customs only after your approval.<br><small style=\"font-size:13px\">* Subject to the terms of the factory or supplier in the country of origin.</small>",w3:"Shipping expertise into Iraq",w3d:"Full truck (FTL), full container (FCL) and air freight for urgent orders, from Turkey, Europe, China, Asia and the GCC.",w4:"Follow-up to delivery",w4d:"Regular updates on production, shipping and clearance.",
+svl:"End-to-end procurement: you name the item, we handle everything from the factory to your site.",
+v1:"Supplier sourcing",v1d:"We find 2–3 reliable factories or suppliers for each request and compare quality, price and lead time.",v2:"Negotiation & quotation",v2d:"We negotiate price and delivery terms and send you a formal proforma with specs, quantity and lead time.",v3:"Supplier payment",v3d:"Once we receive your advance, we pay the factory and follow the start of production.",v4:"Inspection & documents",v4d:"Photos and video before shipping, certificates of origin and inspection, and third-party inspection on request.",v5:"Road, sea & air freight",v5d:"Full truck (FTL) from Turkey, Europe and the GCC; full container (FCL) from China, South East Asia and Europe; air freight for parts and urgent orders.",v6:"Clearance & delivery",v6d:"We help you clear your goods through customs in line with Iraq’s ASYCUDA requirements, preparing the required documents with the factory from the start, then deliver to your warehouse or site.",
+sel:"Examples of what we supply. Not on the list? Send it and we will find it.",
+s1l:"<li>Valves, flanges and fittings</li><li>Steel pipes to the required standard</li><li>Safety equipment and supplies</li><li>Pumps and spare parts</li>",s2l:"<li>Steel and metal sections</li><li>Cranes and site equipment</li><li>Generators and pumps</li><li>Insulation and finishing materials</li>",s3l:"<li>Cables and wires</li><li>Transformers and switchboards</li><li>Breakers and switches</li><li>Industrial and outdoor lighting</li>",s4l:"<li>Measuring and testing devices</li><li>Laboratory equipment</li><li>Project-specific equipment</li><li>Spare parts for specific machines</li>",s5l:"<li>Goods in quantity for resale</li><li>Import without travelling or a foreign account</li><li>Consolidating several suppliers in one shipment</li>",
+hl:"Six clear steps, with your written approval before each stage.",t1:"You send the request & specs",t1d:"By WhatsApp or the quote form: item, specs, quantity, delivery date.",t2:"We send the goods quote",t2d:"After comparing 2–3 factories, with lead time and delivery terms.",t3:"Advance payment, production starts",t3d:"You approve and pay the advance; we transfer it to the factory.",t4:"Freight & customs quote",t4d:"Sent separately; nothing ships until you approve it.",t5:"Pre-shipment inspection",t5d:"Photos, video and factory documents; independent inspection on request.",t6:"Clearance & delivery",t6d:"We help with customs clearance under Iraq’s ASYCUDA requirements and deliver to your warehouse or site with all documents.",
+ph:"Payment terms",p1:"Advance payment",p1d:"A share of the goods value paid on order confirmation, set in the quote depending on the factory.",p2:"Freight & customs",p2d:"Paid after you approve the separate quote, before shipping or on arrival as agreed.",p3:"Large orders",p3d:"We accept letters of credit (LC) for companies, protecting both sides.",p4:"Everything in writing",p4d:"A formal quote and a short contract covering specs, lead time and responsibilities.",
+ql:"Fill in the request and we prepare a ready WhatsApp message for you to send us. We reply with a quote within 48 working hours.",f1:"Name",f2:"Company",f3:"Phone",f4:"City",f5:"Sector",fo:"Other",f6:"Item & specifications",f6p:"e.g. Ball valve 4 inch, class 300, carbon steel, API 6D",f7:"Quantity",f8:"Required delivery date",f9:"Preferred country of origin (if any)",fe:"Please fill in your name, phone and item.",fs:"Prepare request message",fw:"Send via WhatsApp",fc:"Copy text",fn:"Or send the text manually to",
+a1:"MAWRID is a procurement company based in Erbil, Iraq. We connect Iraqi companies with factories and suppliers in Europe, Turkey, China, South East Asia and the GCC.",a2:"We build on hands-on experience in road, sea and air freight into Iraq: full trucks from Turkey, Europe and the GCC, full containers from China, Asia and Europe, and air freight for urgent orders. So we know the real cost and the real transit time before we quote.",a3:"Our aim is simple: the right goods, at the agreed price, on the written date.",
+ch:"Contact us",cw:"WhatsApp & phone",ce:"Email",ced:"Coming soon",cl:"Location",cld:"Erbil, Kurdistan Region, Iraq",cs:"Working days",csd:"Sunday – Thursday",bh:"Have a bill of quantities (BOQ)? Send it and get a price."},
+ku:{tag:"دابینکردنی جیهانی",c4:"ڕاستەوخۆ پەیوەندیمان پێوە بکە",st1:"کەرتی پیشەسازی",st2:"جۆری بەرهەم لە کاتالۆگ",st3:"وڵاتی بنەچە",st4:"وشکانی · دەریایی · ئاسمانی",qdh:"داوای نرخ",qdt:"داواکارییەکەت (دەستکاری بکە یان وردەکاری زیاد بکە)",qdp:"نموونە: پەمپی ناوەندگەریز 100 م³/کاتژمێر، 8 بار، بۆ ئاوی پیشەسازی، مۆتۆری 22 کیلۆوات",qdq:"بڕ",qdn:"ناو / کۆمپانیا",qdnote:"نامەیەکی واتساپی ئامادە دەکرێتەوە و دەتوانیت پێش ناردن دەستکاری بکەیت.",qdc:"پاشگەزبوونەوە",n7:"کاتالۆگ",c3:"سەیری کاتالۆگ بکە",kl:"سەیری ئەو بەرهەمانە بکە کە دابینیان دەکەین، مۆدێلە باوەکان و تایبەتمەندییەکانیان، و ئەو وڵاتانەی لێیانەوە دەیهێنین. بەرهەمەکە هەڵبژێرە و داوای نرخ بکە، ئێمە باشترین کارگەت بۆ دەدۆزینەوە.",kq:"بەدوای بەرهەمدا بگەڕێ… وەک ڤاڵڤ، کێبڵ، مۆلیدە",kn:"وێنەکان ڕوونکردنەوەن. وڵاتەکان سەرچاوەی باوی بەرهەمەکەن؛ کارگە و نرخ بەپێی داواکاری و تایبەتمەندییەکانت دیاری دەکرێن.",n1:"سەرەکی",n2:"خزمەتگوزارییەکان",n3:"کەرتەکان",n4:"چۆن کار دەکەین و پارەدان",n5:"داوای نرخ",n6:"دەربارە و پەیوەندی",
+h1a:"لە هەر کارگەیەکی جیهانەوە…",h1b:"بۆ شوێنی پڕۆژەکەت لە عێراق",hp:"کەرەستە و ئامێر بۆ کۆمپانیا ئەندازیاری، کارەبایی، بیناسازی و نەوتییەکان و بازرگانان دابین دەکەین. کارگە دەدۆزینەوە، دانوستان دەکەین، پارە بە دابینکەر دەدەین، پشکنین دەکەین، بار دەنێرین و گومرگ تەواو دەکەین تا دەگاتە شوێنەکەت.",
+c1:"داوای نرخ بکە",c2:"واتساپ",o1:"ئەوروپا",o2:"تورکیا",o3:"چین",o4:"باشووری ڕۆژهەڵاتی ئاسیا",o5:"کەنداو",
+sh:"ئەو کەرتانەی خزمەتیان دەکەین",sl:"بە وردی مامەڵە لەگەڵ تایبەتمەندییە تەکنیکییەکان دەکەین و بڕوانامەی بنەچە و پشکنین لە کارگە داوا دەکەین.",
+s1:"نەوت و گاز",s1d:"ڤاڵڤ، بۆری، فلەنج، ئامێری سەلامەتی و پارچەی یەدەگ.",s2:"بیناسازی",s2d:"ئاسن، کرێن، مۆلیدە، پەمپ و کەرەستەی عازل.",s3:"کارەبا",s3d:"کێبڵ، مەحەوڵە، تابلۆ، قاتیع و ڕووناکی.",s4:"ئەندازیاری",s4d:"ئامێری پێوان و پشکنین و ئامێری تایبەت بە پڕۆژە.",s5:"بازرگانان و دابەشکەران",
+wh:"بۆچی MAWRID؟",w1:"نرخی ڕوون و نووسراو",w1d:"نرخی فەرمی بۆ کاڵا و نرخێکی جیا بۆ گواستنەوە و گومرگ.",w2:"پارەدان بە قۆناغ*",w2d:"پێشەکی بۆ کاڵا؛ گواستنەوە و گومرگ تەنها دوای ڕەزامەندیت.<br><small style=\"font-size:13px\">* بەپێی مەرجەکانی کارگە یان دابینکەر لە وڵاتی بنەچە.</small>",w3:"شارەزایی لە گواستنەوە بۆ عێراق",w3d:"باری بارهەڵگری تەواو، کۆنتێنەری تەواو و گواستنەوەی ئاسمانی بۆ داواکاری بەپەلە، لە تورکیا، ئەوروپا، چین، ئاسیا و کەنداوەوە.",w4:"بەدواداچوون تا گەیاندن",w4d:"زانیاری بەردەوام لەسەر دروستکردن، گواستنەوە و گومرگ.",
+svl:"دابینکردنی تەواو: تۆ کاڵاکە دیاری دەکەیت، ئێمە هەموو شتێک لە کارگەوە تا شوێنەکەت دەکەین.",
+v1:"دۆزینەوەی کارگە و دابینکەر",v1d:"بۆ هەر داواکارییەک ٢–٣ کارگەی متمانەپێکراو دەدۆزینەوە و جۆری و نرخ و ماوە بەراورد دەکەین.",v2:"دانوستان و نرخ",v2d:"لەسەر نرخ و مەرجەکانی گەیاندن دانوستان دەکەین و پرۆفۆرمای فەرمیت بۆ دەنێرین.",v3:"پارەدان بە دابینکەر",v3d:"دوای وەرگرتنی پێشەکی، پارە بە کارگە دەدەین و دەستپێکردنی دروستکردن بەدوادا دەچین.",v4:"پشکنین و بەڵگەنامە",v4d:"وێنە و ڤیدیۆ پێش ناردن، بڕوانامەی بنەچە و پشکنین، و پشکنینی سەربەخۆ بە داواکاری.",v5:"گواستنەوەی وشکانی، دەریایی و ئاسمانی",v5d:"بارهەڵگری تەواو (FTL) لە تورکیا، ئەوروپا و کەنداو؛ کۆنتێنەری تەواو (FCL) لە چین، ئاسیا و ئەوروپا؛ گواستنەوەی ئاسمانی بۆ پارچە و داواکاری بەپەلە.",v6:"گومرگ و گەیاندن",v6d:"یارمەتیت دەدەین لە تەواوکردنی گومرگی کاڵاکەت بەپێی پێداویستییەکانی سیستەمی ئەسیکۆدا (ASYCUDA) لە عێراق، بەڵگەنامە پێویستەکان لەگەڵ کارگە لە سەرەتاوە ئامادە دەکەین، پاشان دەیگەیەنینە کۆگا یان شوێنی پڕۆژەکەت.",
+sel:"نموونەی ئەو کاڵایانەی دابینیان دەکەین. ئەگەر لە لیستەکەدا نییە، بینێرە و بۆت دەدۆزینەوە.",
+s1l:"<li>ڤاڵڤ، فلەنج و پەیوەستکەر</li><li>بۆری ئاسنی بەپێی ستاندارد</li><li>ئامێر و پێداویستی سەلامەتی</li><li>پەمپ و پارچەی یەدەگ</li>",s2l:"<li>ئاسن و پارچەی کانزایی</li><li>کرێن و ئامێری شوێنی کار</li><li>مۆلیدە و پەمپ</li><li>کەرەستەی عازل و تەواوکاری</li>",s3l:"<li>کێبڵ و وایەر</li><li>مەحەوڵە و تابلۆی دابەشکردن</li><li>قاتیع و سویچ</li><li>ڕووناکی پیشەسازی و دەرەکی</li>",s4l:"<li>ئامێری پێوان و پشکنین</li><li>ئامێری تاقیگە</li><li>ئامێری تایبەت بە پڕۆژە</li><li>پارچەی یەدەگی مەکینە</li>",s5l:"<li>کاڵا بە بڕی زۆر بۆ فرۆشتن</li><li>هاوردە بەبێ گەشت یان هەژماری دەرەوە</li><li>کۆکردنەوەی چەند دابینکەر لە یەک بار</li>",
+hl:"شەش هەنگاوی ڕوون، بە ڕەزامەندی نووسراوی تۆ پێش هەر قۆناغێک.",t1:"داواکاری و تایبەتمەندی دەنێریت",t1d:"لە واتساپ یان فۆرمی داواکاری: کاڵا، تایبەتمەندی، بڕ، کاتی گەیاندن.",t2:"نرخی کاڵاکەت بۆ دەنێرین",t2d:"دوای بەراوردی ٢–٣ کارگە، لەگەڵ ماوە و مەرجەکانی گەیاندن.",t3:"پێشەکی و دەستپێکردن",t3d:"ڕەزامەندی دەدەیت و پێشەکی دەدەیت؛ ئێمە بۆ کارگەی دەگوازینەوە.",t4:"نرخی گواستنەوە و گومرگ",t4d:"بە جیا دەنێردرێت؛ هیچ شتێک نانێردرێت تا ڕەزامەندی نەدەیت.",t5:"پشکنین پێش ناردن",t5d:"وێنە، ڤیدیۆ و بەڵگەنامەی کارگە؛ پشکنینی سەربەخۆ بە داواکاری.",t6:"گومرگ و گەیاندن",t6d:"یارمەتی لە تەواوکردنی گومرگ بەپێی پێداویستییەکانی ئەسیکۆدا (ASYCUDA) لە عێراق، و گەیاندن بۆ کۆگا یان شوێن لەگەڵ هەموو بەڵگەنامەکان.",
+ph:"مەرجەکانی پارەدان",p1:"پێشەکی",p1d:"بەشێک لە نرخی کاڵا لە کاتی پشتڕاستکردنەوەی داواکاری، لە نرخەکەدا دیاری دەکرێت.",p2:"گواستنەوە و گومرگ",p2d:"دوای ڕەزامەندیت لەسەر نرخە جیاکە دەدرێت، پێش ناردن یان لە کاتی گەیشتن بەپێی ڕێککەوتن.",p3:"داواکاری گەورە",p3d:"LC (ئیعتیمادی بەڵگەنامەیی) بۆ کۆمپانیاکان قبووڵ دەکەین.",p4:"هەموو شت نووسراوە",p4d:"نرخی فەرمی و گرێبەستێکی کورت بۆ تایبەتمەندی، ماوە و بەرپرسیارێتی.",
+ql:"فۆرمەکە پڕ بکەرەوە و نامەیەکی واتساپی ئامادەت بۆ دروست دەکەین. لە ماوەی ٤٨ کاتژمێری کاردا نرخت بۆ دەنێرین.",f1:"ناو",f2:"کۆمپانیا",f3:"ژمارەی مۆبایل",f4:"شار",f5:"کەرت",fo:"تر",f6:"کاڵا و تایبەتمەندی",f6p:"نموونە: ڤاڵڤی تۆپی ٤ ئینج، پلەی ٣٠٠، ئاسنی کاربۆنی، API 6D",f7:"بڕ",f8:"کاتی گەیاندنی داواکراو",f9:"وڵاتی بنەچەی پەسەند (ئەگەر هەیە)",fe:"تکایە ناو، ژمارەی مۆبایل و کاڵاکە پڕ بکەرەوە.",fs:"ئامادەکردنی نامەی داواکاری",fw:"ناردن بە واتساپ",fc:"کۆپی دەق",fn:"یان دەقەکە بە دەست بنێرە بۆ",
+a1:"MAWRID کۆمپانیایەکی دابینکردنە لە هەولێر، عێراق. کۆمپانیا عێراقییەکان بە کارگە و دابینکەرانی ئەوروپا، تورکیا، چین، باشووری ڕۆژهەڵاتی ئاسیا و کەنداوەوە دەبەستینەوە.",a2:"پشت بە شارەزایی کرداری لە گواستنەوەی وشکانی، دەریایی و ئاسمانی بۆ عێراق دەبەستین، بۆیە تێچووی ڕاستەقینە و ماوەی ڕاستەقینە پێش نرخدان دەزانین.",a3:"ئامانجمان سادەیە: کاڵای دروست، بە نرخی ڕێککەوتوو، لە کاتی نووسراودا.",
+ch:"پەیوەندیمان پێوە بکە",cw:"واتساپ و تەلەفۆن",ce:"ئیمەیڵ",ced:"بەم زووانە",cl:"شوێن",cld:"هەولێر، هەرێمی کوردستان، عێراق",cs:"ڕۆژانی کار",csd:"یەکشەممە – پێنجشەممە",bh:"لیستی کەرەستەت (BOQ) هەیە؟ بینێرە و نرخ وەربگرە."}
+};
+const els=[...document.querySelectorAll('[data-k]')];els.forEach(e=>e.dataset.ar=e.innerHTML);
+const phs=[...document.querySelectorAll('[data-kp]')];phs.forEach(e=>e.dataset.arp=e.placeholder);
+let lang='ar';
+function setLang(l){lang=l;document.documentElement.lang=l==='ku'?'ckb':l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+els.forEach(e=>{e.innerHTML=l==='ar'?e.dataset.ar:(T[l][e.dataset.k]??e.dataset.ar)});
+phs.forEach(e=>{e.placeholder=l==='ar'?e.dataset.arp:(T[l][e.dataset.kp]??e.dataset.arp)});
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+try{localStorage.setItem('mw-lang',l)}catch(e){}
+if(!document.getElementById('qout').hidden)build();cat();}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const pages=['home','catalog','services','sectors','how','quote','about'];
+const C={it:['إيطاليا','Italy','ئیتاڵیا'],de:['ألمانيا','Germany','ئەڵمانیا'],es:['إسبانيا','Spain','ئیسپانیا'],fr:['فرنسا','France','فەرەنسا'],pl:['بولندا','Poland','پۆڵەندا'],gb:['بريطانيا','UK','بەریتانیا'],tr:['تركيا','Turkey','تورکیا'],cn:['الصين','China','چین'],my:['ماليزيا','Malaysia','مالیزیا'],vn:['فيتنام','Vietnam','ڤێتنام'],th:['تايلاند','Thailand','تایلاند'],ae:['الإمارات','UAE','ئیمارات'],sa:['السعودية','Saudi Arabia','سعوودیە'],us:['أمريكا','USA','ئەمریکا'],jp:['اليابان','Japan','ژاپۆن'],kr:['كوريا الجنوبية','South Korea','کۆریای باشوور'],in:['الهند','India','هیندستان'],se:['السويد','Sweden','سوید'],ch:['سويسرا','Switzerland','سویسرا'],at:['النمسا','Austria','نەمسا'],dk:['الدنمارك','Denmark','دانیمارک'],fi:['فنلندا','Finland','فینلەندا'],nl:['هولندا','Netherlands','هۆڵەندا']};
+const S={og:[['نفط وغاز','Oil & gas','نەوت و گاز'],'M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'],co:[['إنشاءات','Construction','بیناسازی'],'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6'],el:[['كهرباء','Electrical','کارەبا'],'M13 2L4 14h7l-1 8 9-12h-7l1-8z'],en:[['هندسة وصناعة','Engineering & industry','ئەندازیاری و پیشەسازی'],'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2']};
+const GL={t:['النوع','Type','جۆر'],m:['المادة','Material','کەرەستە'],s:['المقاس','Size','قەبارە'],c:['درجة الضغط','Pressure class','پلەی فشار'],k:['السماكة (Schedule)','Schedule','ئەستووری'],e:['نوع الربط','End connection','جۆری بەستن'],r:['القدرة / السعة','Capacity / rating','توانا'],v:['الجهد','Voltage','ڤۆڵتیە'],f:['التشغيل','Drive / fuel','کارپێکردن'],p:['الحماية / المعيار','Protection / standard','پاراستن'],g:['الدرجة','Grade','پلە'],n:['عدد الأقطاب','Poles','جەمسەر'],h:['السماكة','Thickness','ئەستووری']};
+const x=(a,e,k)=>[a,e,k];
+const MAT={cs:x('فولاذ كربوني','Carbon steel','ئاسنی کاربۆنی'),gi:x('حديد مغلفن','Galvanized iron','ئاسنی گەلڤانیزە'),ss4:x('ستانلس 304','Stainless 304','ستانلس 304'),ss6:x('ستانلس 316','Stainless 316','ستانلس 316'),dx:x('دوبلكس','Duplex','دوبلێکس'),di:x('حديد دكتايل','Ductile iron','ئاسنی دەکتایل'),ci:x('حديد زهر','Cast iron','ئاسنی ڕژاو'),br:x('نحاس أصفر','Brass','بڕۆنز'),bz:x('برونز','Bronze','بڕۆنز'),cu:x('نحاس','Copper','مس'),al:x('ألمنيوم','Aluminium','ئەلەمنیۆم'),bk:x('حديد أسود','Black steel','ئاسنی ڕەش'),gs:x('فولاذ مغلفن','Galvanized steel','ئاسنی گەلڤانیزە'),as:x('فولاذ سبائكي','Alloy steel','ئاسنی تێکەڵ'),el:x('كهربائي','Electric','کارەبایی'),ds:x('ديزل','Diesel','دیزڵ'),gz:x('غاز','Gas','گاز')};
+const M=k=>k.split(' ').map(z=>MAT[z]);
+/* sub: [cat, icon, names, option groups, origins, types]; type: [names, desc ar, desc en, spec] */
+const SUB=[
+['og','M4 12h4M16 12h4M8 7v10l8-10v10M12 3v4M10 3h4',['الصمامات','Valves','ڤاڵڤ'],[['m',M('gi cs ss4 ss6 dx di br')],['s',['½"','1"','2"','3"','4"','6"','8"','10"','12"','16"+']],['c',['PN16','Class 150','Class 300','Class 600','Class 900','Class 1500+']],['e',[x('فلنج','Flanged','فلەنج'),x('سن','Threaded','بورغی'),x('لحام تناكبي','Butt weld','لەحیمی ڕووبەڕوو'),x('لحام سوكت','Socket weld','لەحیمی سۆکێت'),x('ويفر','Wafer','وەیفەر')]]],['it','de','es','tr','cn'],[
+ [x('صمام بوابة','Gate valve','ڤاڵڤی دەروازە'),'للفتح والغلق الكامل بخطوط النقل','Full open/close isolation on process and pipeline lines','API 600 / API 6D / API 602'],
+ [x('صمام كرة','Ball valve','ڤاڵڤی تۆپی'),'غلق سريع بربع لفة، عائم أو مثبت بمحور','Quarter-turn shut-off, floating or trunnion mounted','API 6D / API 608 / ISO 17292'],
+ [x('صمام كروي','Globe valve','ڤاڵڤی گۆیی'),'للتحكم بكمية الجريان','Flow regulation and throttling','API 623 / BS 1873'],
+ [x('صمام عدم رجوع','Check valve','ڤاڵڤی نەگەڕانەوە'),'يمنع رجوع السائل: متأرجح، رافع، ثنائي','Stops back-flow: swing, lift, dual-plate','API 594 / API 6D'],
+ [x('صمام فراشة','Butterfly valve','ڤاڵڤی پەپوولە'),'خفيف ومناسب للأقطار الكبيرة والمياه','Light, compact; large diameters and water','API 609 / EN 593'],
+ [x('صمام سدادة','Plug valve','ڤاڵڤی پلەگ'),'غلق محكم للغاز والسوائل الثقيلة','Tight shut-off for gas and heavy fluids','API 599 / API 6D'],
+ [x('صمام أمان','Safety relief valve','ڤاڵڤی سەلامەتی'),'يحمي الأنظمة من الضغط الزائد','Protects equipment from overpressure','API 526 / ASME VIII'],
+ [x('صمام إبرة وأجهزة','Needle & instrument valve','ڤاڵڤی دەرزی'),'لخطوط الأجهزة والضغوط العالية','For instrument lines and high pressure','ASME B16.34 · up to 6000 psi']]],
+['og','M3 9h18v6H3zM7 9v6M17 9v6',['الأنابيب','Pipes','بۆری'],[['s',['½"–2"','3"–8"','10"–24"','26"–48"']],['k',['SCH 10','SCH 40','SCH 80','SCH 160','XXS']],['e',[x('سادة','Plain end','کۆتایی ساف'),x('مشطوفة','Beveled','لێوار بڕاو'),x('مسننة','Threaded','بورغی')]]],['de','it','tr','cn','ae'],[
+ [x('أنابيب كربون غير ملحومة','Seamless carbon steel','بۆری کاربۆنی بێدەرز'),'لضغوط وحرارة عالية','High pressure and temperature service','ASTM A106 / API 5L Gr.B–X70'],
+ [x('أنابيب ملحومة ERW','ERW welded pipe','بۆری دەرزدار ERW'),'اقتصادية للمياه والغاز والإنشاءات','Economical for water, gas and structures','API 5L / ASTM A53'],
+ [x('أنابيب LSAW / SSAW','LSAW / SSAW pipe','بۆری LSAW'),'أقطار كبيرة لخطوط النقل','Large diameters for transmission lines','API 5L PSL2'],
+ [x('أنابيب مغلفنة','Galvanized pipe','بۆری گەلڤانیزە'),'مقاومة للصدأ للمياه والحريق','Corrosion resistant; water and fire lines','ASTM A53 / BS 1387 / EN 10255'],
+ [x('أنابيب ستانلس','Stainless steel pipe','بۆری ستانلس'),'للمواد الكيمياوية والغذائية','Chemical, food and corrosive service','ASTM A312 TP304/316'],
+ [x('أنابيب سبائكية','Alloy steel pipe','بۆری ئاسنی تێکەڵ'),'للبويلرات ودرجات الحرارة العالية','Boilers and high-temperature lines','ASTM A335 P11 / P22 / P91']]],
+['og','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z',['الفلنجات والوصلات','Flanges & fittings','فلەنج و پەیوەستکەر'],[['m',M('cs gi ss6 dx as')],['s',['½"–2"','3"–12"','14"–24"','26"+']],['c',['Class 150','Class 300','Class 600','Class 900+','3000# / 6000#']]],['it','es','tr','cn'],[
+ [x('فلنج رقبة لحام','Weld neck flange','فلەنجی ملی لەحیم'),'للضغوط العالية','For high-pressure service','ASME B16.5 / B16.47'],
+ [x('فلنج منزلق','Slip-on flange','فلەنجی خلیسک'),'سهل التركيب للضغوط المنخفضة','Easy fit for low pressure','ASME B16.5'],
+ [x('فلنج أعمى','Blind flange','فلەنجی داخراو'),'لغلق نهايات الأنابيب','Closes pipe ends','ASME B16.5'],
+ [x('أكواع','Elbows','ئانیشک'),'45 و 90 و 180 درجة','45°, 90°, 180° long/short radius','ASME B16.9'],
+ [x('تيهات','Tees','تی'),'متساوية ومخفّضة','Equal and reducing','ASME B16.9'],
+ [x('مخفضات','Reducers','کەمکەرەوە'),'متحدة المركز ومنحرفة','Concentric and eccentric','ASME B16.9'],
+ [x('وصلات مطروقة','Forged fittings','پەیوەستکەری کوتراو'),'سوكت وسن للأقطار الصغيرة','Socket weld and threaded, small bore','ASME B16.11']]],
+['og','M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',['الحشوات والبراغي','Gaskets & bolting','گاسکێت و بورغی'],[['s',['½"–4"','6"–12"','14"–24"','26"+']],['c',['Class 150','Class 300','Class 600','Class 900+']]],['de','it','cn','tr'],[
+ [x('حشوة لولبية','Spiral wound gasket','گاسکێتی لوولپێچ'),'ستانلس وجرافيت للخطوط الصناعية','SS/graphite for process lines','ASME B16.20'],
+ [x('حلقة RTJ','Ring joint gasket','گاسکێتی RTJ'),'للضغوط العالية جداً','Very high pressure','ASME B16.20 / API 6A'],
+ [x('حشوة صفائح','Non-asbestos sheet gasket','گاسکێتی پەڕەیی'),'للمياه والهواء والضغوط المنخفضة','Water, air, low pressure','ASME B16.21'],
+ [x('براغي وصواميل','Stud bolts & nuts','بورغی و سامۆڵە'),'مغلفنة أو مطلية','Plain, galvanized or PTFE coated','ASTM A193 B7 / A194 2H']]],
+['og','M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 6V3h7M6 18l-2 3h16l-2-3',['المضخات','Pumps','پەمپ'],[['m',M('ci ss6 bz dx')],['f',M('el ds')],['r',['up to 50 m³/h','50–200 m³/h','200–1000 m³/h','1000+ m³/h']]],['de','it','es','cn'],[
+ [x('مضخة طاردة مركزية','Centrifugal pump','پەمپی ناوەندگەریز'),'للنفط والمياه والعمليات','Process, oil and water transfer','API 610 / ISO 5199'],
+ [x('مضخة غاطسة','Submersible pump','پەمپی ژێرئاو'),'للآبار والصرف','Wells and drainage','ISO 9906'],
+ [x('مضخة مكبسية','Reciprocating pump','پەمپی پیستۆنی'),'ضغط عالي وجريان ثابت','High pressure, steady flow','API 674'],
+ [x('مضخة جرعات','Dosing pump','پەمپی دۆزینگ'),'لحقن المواد الكيمياوية بدقة','Precise chemical injection','API 675'],
+ [x('مضخة لولبية','Progressive cavity pump','پەمپی لوولپێچ'),'للسوائل الثقيلة والطين','Viscous fluids and sludge','ISO / manufacturer std']]],
+['og','M4 15a8 8 0 0 1 16 0zM2 15h20v3H2zM12 7V4',['معدات السلامة','Safety equipment','ئامێری سەلامەتی'],[['p',['ATEX','EN','ANSI','CE']]],['de','gb','tr','cn','my'],[
+ [x('خوذ سلامة','Safety helmets','کڵاوی سەلامەتی'),'مع أو بدون عازل كهربائي','Standard and electrical rated','EN 397 / ANSI Z89.1'],
+ [x('ملابس مقاومة للهب','FR coveralls','جلی دژە ئاگر'),'لمواقع النفط والغاز','For oil and gas sites','EN ISO 11612 / NFPA 2112'],
+ [x('أحذية سلامة','Safety shoes','پێڵاوی سەلامەتی'),'مقدمة فولاذية ومضادة للانزلاق','Steel toe, anti-slip','EN ISO 20345 S3'],
+ [x('أجهزة كشف غاز','Gas detectors','دۆزەرەوەی گاز'),'محمولة وثابتة H2S و LEL','Portable and fixed: H2S, LEL, O2, CO','ATEX / IECEx'],
+ [x('أحزمة العمل على الارتفاع','Fall-arrest harnesses','پشتێنی بەرزی'),'للعمل على الارتفاعات','Working at height','EN 361 / ANSI Z359'],
+ [x('طفايات ومعدات حريق','Fire extinguishers & equipment','ئاگرکوژێنەوە'),'بودرة، CO2، رغوة، خراطيم','Powder, CO2, foam, hose reels','EN 3 / UL']]],
+['co','M4 6h16M4 12h16M4 18h16M7 4v16M17 4v16',['الحديد والمقاطع','Steel & sections','ئاسن و پرۆفایل'],[['m',M('bk gs')],['g',['B500B','ASTM A615 Gr.60','S235','S275','S355']]],['tr','ae','sa','cn'],[
+ [x('حديد تسليح','Rebar','ئاسنی کۆنکرێت'),'Ø8 إلى Ø32 ملم','Ø8–32 mm, 12 m bars or coils','EN 10080 / ASTM A615'],
+ [x('جسور I و H','I / H beams','پرۆفایلی I / H'),'للهياكل الحديدية','Structural steel frames','EN 10025 / ASTM A992'],
+ [x('زوايا ومجاري','Angles & channels','گۆشە و کەناڵ'),'L و U و C','L, U, C sections','EN 10056 / EN 10279'],
+ [x('صفائح وألواح','Plates & sheets','پەڕە و تەختە'),'حار وبارد ومغلفن','Hot-rolled, cold-rolled, galvanized','EN 10025 / ASTM A36'],
+ [x('مقاطع مجوفة','Hollow sections','پرۆفایلی بۆش'),'مربعة ومستطيلة ودائرية','Square, rectangular, circular','EN 10219'],
+ [x('شبك حديد','Welded wire mesh','تۆڕی ئاسن'),'لتسليح الأرضيات','Floor and slab reinforcement','BS 4483']]],
+['co','M3 8h14v10H3zM17 11h4v4h-4M6 8V5h8v3',['معدات الطاقة والموقع','Power & site equipment','ئامێری وزە و شوێنی کار'],[['f',M('ds gz el')],['r',['up to 100 kVA','100–500 kVA','500–1500 kVA','1500+ kVA']]],['gb','it','tr','cn'],[
+ [x('مولدات','Generators','مۆلیدە'),'صامتة ومفتوحة ومتنقلة، مع لوحة تشغيل تلقائي','Silent, open or trailer, with AMF panel','ISO 8528 · 50 Hz'],
+ [x('أبراج إنارة','Light towers','بورجی ڕووناکی'),'متنقلة لمواقع العمل الليلي','Mobile, for night works','LED / metal halide'],
+ [x('خلاطات خرسانة','Concrete mixers','تێکەڵکەری کۆنکرێت'),'متنقلة ومحطات خلط','Mobile mixers and batching plants','EN 12151'],
+ [x('هزازات ودكاكات','Compactors & vibrators','کوتەر و لەرزێنەر'),'دكاكات أرضية وهزازات خرسانة','Plate compactors and poker vibrators','EN 500'],
+ [x('مكائن لحام','Welding machines','مەکینەی لەحیم'),'انفرتر وديزل','Inverter and engine-driven','IEC 60974']]],
+['co','M6 21V3h3v18M9 5h12M9 5l6 6M18 5v8M3 21h9',['معدات الرفع','Lifting equipment','ئامێری بەرزکردنەوە'],[['r',['up to 5 t','5–10 t','10–25 t','25–100 t','100 t+']]],['de','it','tr','cn'],[
+ [x('رافعات برجية','Tower cranes','کرێنی بورجی'),'ذراع 30 إلى 80 متر','Jib 30–80 m','EN 14439'],
+ [x('رافعات متحركة','Mobile cranes','کرێنی گوازراوە'),'على عجلات أو زناجير','Truck, rough-terrain, crawler','EN 13000'],
+ [x('رافعات علوية','Overhead cranes','کرێنی سەرەوە'),'للمصانع والمخازن','For workshops and warehouses','EN 15011 / FEM'],
+ [x('رافعات سلسلة','Chain hoists','بەرزکەرەوەی زنجیر'),'يدوية وكهربائية','Manual and electric','EN 14492'],
+ [x('ونشات','Winches','وینچ'),'كهربائية وهيدروليكية','Electric and hydraulic','EN 14492']]],
+['co','M3 17h18M5 17V9l4-4h6l4 4v8',['العزل','Insulation & waterproofing','عازل و دژە ئاو'],[['h',['25 mm','50 mm','75 mm','100 mm','150 mm']]],['pl','tr','de','ae','cn'],[
+ [x('صوف صخري','Rock wool','خوری بەرد'),'عزل حراري ومقاوم للحريق','Thermal and fire-rated','EN 13162 / ASTM C612'],
+ [x('صوف زجاجي','Glass wool','خوری شووشە'),'عزل حراري وصوتي','Thermal and acoustic','EN 13162'],
+ [x('ألواح ساندويج','Sandwich panels','پانێڵی ساندویچ'),'بولي يوريثان أو صوف صخري للسقوف والجدران','PU or rock-wool cores for roofs and walls','EN 14509'],
+ [x('ألواح XPS','XPS boards','تەختەی XPS'),'عزل الأرضيات والسطوح','Floors and roofs','EN 13164'],
+ [x('عزل مائي','Bitumen membranes','دژە ئاوی بیتۆمێن'),'رولات بيتومين معدّل','Modified bitumen rolls','EN 13707']]],
+['co','M4 3v18M20 3v18M4 7h16M4 13h16M4 19h16',['السقالات والقوالب','Scaffolding & formwork','سکافۆڵد و قاڵب'],[['m',M('gs al')]],['de','es','tr','cn'],[
+ [x('سقالات رينج لوك','Ringlock scaffolding','سکافۆڵدی ڕینگلۆک'),'نظام سريع التركيب','Fast modular system','EN 12810'],
+ [x('سقالات كوب لوك','Cuplock scaffolding','سکافۆڵدی کەپلۆک'),'متين للأحمال الثقيلة','Heavy-duty modular','BS EN 12810'],
+ [x('سقالات إطار','Frame scaffolding','سکافۆڵدی چوارچێوە'),'للتشطيب والواجهات','For finishing and facades','EN 12810'],
+ [x('قوالب جدران وأعمدة','Wall & column formwork','قاڵبی دیوار و ستوون'),'معدنية وبلاستيكية','Steel and plastic systems','EN 12812'],
+ [x('قوالب سقوف ودعامات','Slab formwork & props','قاڵبی بنمیچ'),'دعامات قابلة للتعديل','Adjustable steel props','EN 1065']]],
+['el','M4 12c0-4 4-4 4 0s4 4 4 0 4-4 4 0 4 4 4 0',['الكابلات','Cables','کێبڵ'],[['m',M('cu al')],['v',['300/500 V','0.6/1 kV','6/10 kV','11 kV','33 kV']],['s',['1.5–16 mm²','25–95 mm²','120–300 mm²','400 mm²+']]],['tr','it','de','sa','cn'],[
+ [x('كابلات ضغط منخفض','LV power cables','کێبڵی LV'),'XLPE أو PVC','XLPE or PVC insulated','IEC 60502-1'],
+ [x('كابلات ضغط متوسط','MV power cables','کێبڵی MV'),'لشبكات التوزيع','Distribution networks','IEC 60502-2'],
+ [x('كابلات مدرعة','Armoured cables','کێبڵی زرێپۆش'),'للدفن المباشر','Direct burial, SWA / STA','IEC 60502 / BS 5467'],
+ [x('كابلات تحكم وأجهزة','Control & instrument cables','کێبڵی کۆنترۆڵ'),'مع حجب ضد التشويش','Screened, multi-core','IEC 60227 / BS EN 50288'],
+ [x('كابلات ألياف ضوئية','Fibre optic cables','کێبڵی فایبەر'),'أحادي ومتعدد النمط','Single-mode and multi-mode','ITU-T G.652'],
+ [x('موصلات هوائية','Overhead conductors','کێبڵی هەوایی'),'ACSR و AAAC','ACSR, AAAC','IEC 61089']]],
+['el','M5 6h14v12H5zM9 6V3M15 6V3',['المحولات','Transformers','مەحەوڵە'],[['r',['50–400 kVA','500–1000 kVA','1250–2500 kVA','3 MVA+']],['v',['11/0.4 kV','33/0.4 kV','33/11 kV','132/33 kV']]],['tr','de','it','sa','cn'],[
+ [x('محولات زيتية','Oil-immersed transformers','مەحەوڵەی زەیتی'),'للشبكات والمحطات','Network and substations','IEC 60076'],
+ [x('محولات جافة','Dry-type transformers','مەحەوڵەی وشک'),'للمباني والأماكن المغلقة','Indoor, buildings','IEC 60076-11'],
+ [x('محطات مدمجة','Compact substations','وێستگەی بچووک'),'محول ولوحات في وحدة واحدة','Transformer + switchgear in one unit','IEC 62271-202'],
+ [x('محولات قياس','Instrument transformers (CT/VT)','مەحەوڵەی پێوان'),'لأنظمة القياس والحماية','Metering and protection','IEC 61869']]],
+['el','M4 3h16v18H4zM8 7h8M8 11h8M8 15h3',['اللوحات والمفاتيح','Switchgear & panels','تابلۆ و سویچگیر'],[['r',['up to 630 A','630–1600 A','1600–4000 A','4000–6300 A']],['p',['IP31','IP54','IP65']]],['tr','de','it','ae','cn'],[
+ [x('لوحات توزيع ضغط منخفض','LV distribution panels','تابلۆی LV'),'رئيسية وفرعية','Main and sub-distribution','IEC 61439'],
+ [x('مفاتيح ضغط متوسط','MV switchgear / RMU','سویچگیری MV'),'وحدات حلقية وخلايا معزولة','Ring main units and panels','IEC 62271'],
+ [x('مراكز تحكم المحركات','Motor control centers (MCC)','MCC'),'لتشغيل المضخات والمحركات','Pump and motor starters','IEC 61439'],
+ [x('لوحات تحسين معامل القدرة','Capacitor banks','کاپاسیتەر'),'تقلل الفاقد','Power-factor correction','IEC 60831'],
+ [x('لوحات تحويل تلقائي','ATS panels','تابلۆی ATS'),'بين الشبكة والمولدة','Grid / generator changeover','IEC 60947-6']]],
+['el','M8 3h8v18H8zM12 7v5M10 15h4',['أجهزة الحماية','Protection devices','ئامێری پاراستن'],[['r',['6–63 A','63–250 A','250–630 A','630–6300 A']],['n',['1P','2P','3P','4P']]],['de','fr','tr','cn'],[
+ [x('قواطع صغيرة MCB','MCB','MCB'),'للدوائر المنزلية والتجارية','Final circuits','IEC 60898'],
+ [x('قواطع مقولبة MCCB','MCCB','MCCB'),'للوحات الرئيسية والفرعية','Main and feeder protection','IEC 60947-2'],
+ [x('قواطع هوائية ACB','ACB','ACB'),'للتيارات العالية','High-current incomers','IEC 60947-2'],
+ [x('قواطع تسرب أرضي','RCD / RCCB','RCD'),'حماية الأشخاص','Earth-leakage protection','IEC 61008 / 61009'],
+ [x('حماية من الصواعق','Surge protection (SPD)','پاراستن لە هەورەبرووسکە'),'للوحات والأجهزة الحساسة','For panels and electronics','IEC 61643']]],
+['el','M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z',['الإنارة','Lighting','ڕووناکی'],[['r',['up to 50 W','50–150 W','150–400 W','400–1000 W']],['p',['IP65','IP66','IP67','IP68']]],['tr','it','cn','my'],[
+ [x('إنارة شوارع','Street lights','ڕووناکی شەقام'),'LED مع أعمدة','LED with poles','IEC 60598'],
+ [x('كشافات','Floodlights','فلەد'),'للملاعب والمواقع','Sites, yards, stadiums','IEC 60598'],
+ [x('إنارة صناعية','High-bay lights','ڕووناکی پیشەسازی'),'للمصانع والمخازن','Factories and warehouses','IEC 60598'],
+ [x('إنارة مقاومة للانفجار','Explosion-proof lights','ڕووناکی دژە تەقینەوە'),'لمناطق النفط والغاز','Hazardous oil and gas areas','ATEX / IECEx'],
+ [x('إنارة طوارئ','Emergency lights','ڕووناکی فریاکەوتن'),'مع بطاريات','Battery backed exit and emergency','IEC 60598-2-22']]],
+['el','M3 16l3-10h12l3 10zM9 6l-1 10M15 6l1 10M4 11h16',['الطاقة الشمسية','Solar energy','وزەی خۆر'],[['r',['up to 10 kW','10–50 kW','50–250 kW','250 kW+']]],['cn','vn','my','th','de'],[
+ [x('ألواح شمسية','Solar panels','پانێڵی خۆر'),'أحادية البلورة 450–700 واط','Mono PERC / TOPCon 450–700 W','IEC 61215 / 61730'],
+ [x('إنفرترات شبكية','Grid-tie inverters','ئینڤێرتەری تۆڕ'),'للربط مع الشبكة','On-grid systems','IEC 62109'],
+ [x('إنفرترات هجينة','Hybrid inverters','ئینڤێرتەری هایبرید'),'مع بطاريات ومولدة','With batteries and generator','IEC 62109'],
+ [x('بطاريات ليثيوم','Lithium batteries','پاتری لیسیۆم'),'LiFePO4 للتخزين','LiFePO4 storage','IEC 62619'],
+ [x('هياكل التثبيت','Mounting structures','پایەی دامەزراندن'),'أرضية وسقفية مغلفنة أو ألمنيوم','Ground and roof, galvanized or aluminium','EN 1090']]],
+['en','M12 13m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 13l3-4',['أجهزة القياس والتحكم','Instrumentation','ئامێری پێوان و کۆنترۆڵ'],[['m',M('ss6 br')],['p',['ATEX','IP65','4–20 mA / HART']]],['de','it','gb','cn'],[
+ [x('مقاييس ومحولات ضغط','Pressure gauges & transmitters','پێوەری فشار'),'تناظرية ورقمية','Analog and smart transmitters','EN 837 / IEC 61298'],
+ [x('مقاييس حرارة','Temperature gauges & sensors','پێوەری پلە'),'ثيرموكبل و RTD','Thermocouples, RTDs, bimetal','IEC 60751'],
+ [x('عدادات جريان','Flow meters','پێوەری جریان'),'مغناطيسية، كوريوليس، توربينية','Magnetic, Coriolis, turbine, vortex','ISO 5167'],
+ [x('مقاييس مستوى','Level measurement','پێوەری ئاست'),'رادار وعوامات','Radar, float, ultrasonic','IEC 61298'],
+ [x('صمامات تحكم','Control valves','ڤاڵڤی کۆنترۆڵ'),'مع مشغلات هوائية','With pneumatic actuators','IEC 60534']]],
+['en','M9 3h6M10 3v6l-5 10h14L14 9V3',['الفحص والمختبرات','Testing & laboratory','پشکنین و تاقیگە'],[],['de','it','gb','cn'],[
+ [x('فحص غير إتلافي','NDT equipment','ئامێری NDT'),'أمواج فوق صوتية، أشعة، مغناطيسي','UT, RT, MT, PT','ISO 9712 / ASTM E'],
+ [x('فحص الخرسانة','Concrete testing','پشکنینی کۆنکرێت'),'مكابس ضغط، مطرقة شميدت','Compression machines, rebound hammers','EN 12390 / ASTM C39'],
+ [x('فحص التربة','Soil testing','پشکنینی خاک'),'بروكتور، CBR، قص','Proctor, CBR, shear','ASTM D / BS 1377'],
+ [x('أجهزة مختبر','Laboratory equipment','ئامێری تاقیگە'),'أفران، موازين، أجهزة تحليل','Ovens, balances, analysers','ISO 17025 calibration'],
+ [x('أجهزة معايرة','Calibration equipment','ئامێری ڕێکخستن'),'مضخات معايرة ومعايرات','Pressure and temperature calibrators','ISO 17025']]],
+['en','M4 4h16v12H4zM8 20h8M12 16v4',['الأتمتة الصناعية','Industrial automation','ئۆتۆماتیکی پیشەسازی'],[['r',['up to 7.5 kW','7.5–75 kW','75–500 kW']]],['de','fr','it','cn'],[
+ [x('وحدات PLC','PLC systems','PLC'),'للتحكم بخطوط الإنتاج','Process and machine control','IEC 61131'],
+ [x('محولات سرعة VFD','Variable frequency drives','VFD'),'توفير طاقة المحركات','Motor speed control','IEC 61800'],
+ [x('شاشات HMI','HMI panels','HMI'),'شاشات لمس للتحكم','Touch operator panels','IEC 61131'],
+ [x('حساسات','Industrial sensors','هەستەوەر'),'تقاربية، ضوئية، ضغط','Proximity, photoelectric, pressure','IEC 60947-5']]],
+['en','M3 10h12v8H3zM15 12h4l2 3v3h-6M6 10V6h6v4',['الضواغط والهواء المضغوط','Compressors & air','کۆمپرێسەر'],[['f',M('el ds')],['r',['up to 37 kW','37–110 kW','110–500 kW']]],['de','it','tr','cn'],[
+ [x('ضواغط لولبية','Screw compressors','کۆمپرێسەری بورغی'),'تشغيل مستمر للمصانع','Continuous industrial duty','ISO 1217'],
+ [x('ضواغط مكبسية','Piston compressors','کۆمپرێسەری پیستۆنی'),'للورش والاستخدام المتقطع','Workshops, intermittent use','ISO 1217'],
+ [x('ضواغط خالية من الزيت','Oil-free compressors','کۆمپرێسەری بێ زەیت'),'للأغذية والأدوية','Food and pharma air','ISO 8573 Class 0'],
+ [x('مجففات وفلاتر هواء','Air dryers & filters','وشککەرەوەی هەوا'),'تبريد وامتصاص','Refrigerated and desiccant','ISO 8573']]],
+['en','M3 12h4l2-4 3 8 3-8 2 4h4',['التبريد والتكييف','HVAC','فێنککەرەوە و گەرمکەرەوە'],[['r',['up to 10 TR','10–50 TR','50–200 TR','200 TR+']]],['tr','it','cn','ae','th'],[
+ [x('مبردات مركزية','Chillers','چیلەر'),'مبردة بالهواء أو الماء','Air- and water-cooled','AHRI 550/590'],
+ [x('وحدات مناولة هواء','Air handling units (AHU)','AHU'),'للمباني والمستشفيات','Buildings and hospitals','EN 1886'],
+ [x('مكيفات باكيج وسبلت','Package & split units','پاکێج و سپلیت'),'للمواقع والمخازن','Sites, warehouses, offices','ISO 5151'],
+ [x('مجاري هواء','Ducting & accessories','دەکت'),'مغلفنة ومعزولة','Galvanized and pre-insulated','SMACNA']]]];
+const KU=[
+'بۆ کردنەوە و داخستنی تەواو لە هێڵەکانی گواستنەوە',
+'داخستنی خێرا بە چارەکە سووڕێک، تۆپی ئازاد یان جێگیر',
+'بۆ ڕێکخستنی بڕی جریان',
+'ڕێگری لە گەڕانەوەی شلە دەکات: لەرزۆک، بەرزبووەوە، دوو پەڕە',
+'سووک و گونجاو بۆ قەبارەی گەورە و ئاو',
+'داخستنی توند بۆ گاز و شلەی قورس',
+'سیستەمەکان لە فشاری زیادە دەپارێزێت',
+'بۆ هێڵەکانی ئامێر و فشاری بەرز',
+'بۆ فشار و پلەی گەرمی بەرز',
+'هەرزان بۆ ئاو و گاز و بیناسازی',
+'قەبارەی گەورە بۆ هێڵەکانی گواستنەوە',
+'بەرگری لە ژەنگ بۆ هێڵی ئاو و ئاگرکوژێنەوە',
+'بۆ کیمیاوی و خۆراک و شوێنی ژەنگاوی',
+'بۆ بۆیلەر و پلەی گەرمی بەرز',
+'بۆ فشاری بەرز',
+'دامەزراندنی ئاسان بۆ فشاری نزم',
+'بۆ داخستنی کۆتایی بۆری',
+'45 و 90 و 180 پلە',
+'یەکسان و کەمکراوە',
+'هاوناوەند و لاچوو',
+'سۆکێت و بورغی بۆ قەبارەی بچووک',
+'ستانلس و گرافیت بۆ هێڵە پیشەسازییەکان',
+'بۆ فشاری زۆر بەرز',
+'بۆ ئاو و هەوا و فشاری نزم',
+'ساف، گەلڤانیزە یان داپۆشراو',
+'بۆ نەوت و ئاو و پرۆسەکان',
+'بۆ بیر و ئاوەڕۆ',
+'فشاری بەرز و جریانی جێگیر',
+'بۆ تێکردنی کیمیاوی بە وردی',
+'بۆ شلەی خەست و قوڕ',
+'لەگەڵ یان بەبێ عازلی کارەبا',
+'بۆ شوێنەکانی نەوت و گاز',
+'پێشەوەی ئاسن و دژە خلیسکان',
+'گوازراوە و جێگیر: H2S، LEL، O2، CO',
+'بۆ کارکردن لە بەرزی',
+'تۆز، CO2، کەف، لوولەی ئاو',
+'Ø8 تا Ø32 ملم، شیش یان لوول',
+'بۆ پەیکەری ئاسنین',
+'پرۆفایلی L و U و C',
+'گەرم، سارد و گەلڤانیزە',
+'چوارگۆشە، لاکێشە و بازنەیی',
+'بۆ بەهێزکردنی زەوی و بنمیچ',
+'بێدەنگ، کراوە یان گوازراوە لەگەڵ تابلۆی خۆکار',
+'گوازراوە بۆ کاری شەوانە',
+'تێکەڵکەری گوازراوە و وێستگەی تێکەڵکردن',
+'کوتەری زەوی و لەرزێنەری کۆنکرێت',
+'ئینڤێرتەر و مەکینەی دیزڵ',
+'بازووی 30 تا 80 مەتر',
+'لەسەر تایە یان زنجیر',
+'بۆ کارگە و کۆگاکان',
+'دەستی و کارەبایی',
+'کارەبایی و هایدرۆلیکی',
+'عازلی گەرمی و بەرگری لە ئاگر',
+'عازلی گەرمی و دەنگ',
+'ناوکی PU یان خوری بەرد بۆ بنمیچ و دیوار',
+'عازلی زەوی و سەربان',
+'لوولی بیتۆمێنی گۆڕدراو',
+'سیستەمی خێرا بۆ دامەزراندن',
+'بەهێز بۆ بارگەی قورس',
+'بۆ تەواوکاری و ڕووکار',
+'سیستەمی ئاسن و پلاستیک',
+'پایەی ئاسنی ڕێکخراو',
+'XLPE یان PVC',
+'بۆ تۆڕەکانی دابەشکردن',
+'بۆ ناشتنی ڕاستەوخۆ لە زەوی',
+'پارێزراو لە دەنگەدەنگ، چەند ناوک',
+'تاک و فرە شێواز',
+'ACSR و AAAC',
+'بۆ تۆڕ و وێستگەکان',
+'بۆ بینا و شوێنی داخراو',
+'مەحەوڵە و تابلۆ لە یەک یەکەدا',
+'بۆ پێوان و پاراستن',
+'سەرەکی و لاوەکی',
+'یەکەی ئەڵقەیی و خانەی عازلکراو',
+'بۆ کارپێکردنی پەمپ و مۆتۆر',
+'کەمکردنەوەی بەفیڕۆچوون',
+'گۆڕین لە نێوان تۆڕ و مۆلیدە',
+'بۆ هێڵە کۆتاییەکان',
+'بۆ تابلۆی سەرەکی و لاوەکی',
+'بۆ تەوژمی بەرز',
+'پاراستنی کەسەکان لە دزەی کارەبا',
+'بۆ تابلۆ و ئامێرە هەستیارەکان',
+'LED لەگەڵ ستوون',
+'بۆ یاریگا و شوێنی کار',
+'بۆ کارگە و کۆگاکان',
+'بۆ ناوچەکانی نەوت و گاز',
+'لەگەڵ پاتری',
+'یەک کریستاڵ 450 تا 700 وات',
+'بۆ بەستنەوە بە تۆڕەوە',
+'لەگەڵ پاتری و مۆلیدە',
+'LiFePO4 بۆ هەڵگرتن',
+'زەوی و سەربان، گەلڤانیزە یان ئەلەمنیۆم',
+'ئەنالۆگ و دیجیتاڵ',
+'سێرمۆکەپڵ و RTD',
+'مەگناتیسی، کۆریۆلیس، تۆربین',
+'ڕادار و فلۆت',
+'لەگەڵ جووڵێنەری هەوایی',
+'شەپۆلی سەروو دەنگ، تیشک، مەگناتیسی',
+'مەکینەی پەستان، چەکوشی شمیت',
+'پرۆکتەر، CBR، بڕین',
+'فڕن، تەرازوو، ئامێری شیکردنەوە',
+'ڕێکخەری فشار و پلە',
+'بۆ کۆنترۆڵی هێڵەکانی بەرهەمهێنان',
+'پاشەکەوتی وزەی مۆتۆرەکان',
+'شاشەی دەستلێدان بۆ کۆنترۆڵ',
+'نزیکی، ڕووناکی، فشار',
+'کارکردنی بەردەوام بۆ کارگەکان',
+'بۆ وەرشە و بەکارهێنانی پچڕپچڕ',
+'بۆ خۆراک و دەرمان',
+'وشککەرەوەی سارد و هەڵمژین',
+'سارد بە هەوا یان ئاو',
+'بۆ بینا و نەخۆشخانەکان',
+'بۆ شوێنی کار، کۆگا و ئۆفیس',
+'گەلڤانیزە و عازلکراو'];
+let kui=0;SUB.forEach(sb=>sb[5].forEach(t=>{t[4]=KU[kui++]}));
+S.me=[['ميكانيك','Mechanical','میکانیک'],'M19.25 10.53L22.11 10.68L22.11 13.32L19.25 13.47L18.17 16.09L20.09 18.22L18.22 20.09L16.09 18.17L13.47 19.25L13.32 22.11L10.68 22.11L10.53 19.25L7.91 18.17L5.78 20.09L3.91 18.22L5.83 16.09L4.75 13.47L1.89 13.32L1.89 10.68L4.75 10.53L5.83 7.91L3.91 5.78L5.78 3.91L7.91 5.83L10.53 4.75L10.68 1.89L13.32 1.89L13.47 4.75L16.09 5.83L18.22 3.91L20.09 5.78L18.17 7.91ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'];
+S.sp=[['قطع الغيار','Spare parts','پارچەی یەدەگ'],'M19.79 16.50L12.00 21.00L4.21 16.50L4.21 7.50L12.00 3.00L19.79 7.50ZM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6z'];
+GL.y=['نوع المكينة','Machine type','جۆری مەکینە'];GL.q=['نوع القطعة','Part grade','جۆری پارچە'];
+const Q=['q',[x('أصلي OEM','Genuine OEM','ڕەسەن OEM'),x('بديل عالي الجودة','Quality aftermarket','جێگرەوەی باش')]];
+SUB.push(
+['og','M8 3h8v18H8zM8 7h8M8 17h8',['أنابيب الآبار OCTG','OCTG — casing & tubing','بۆری بیر OCTG'],[['g',['J55','K55','N80','L80','P110','13Cr']],['s',['2⅜"','2⅞"','3½"','4½"','5½"','7"','9⅝"','13⅜"','20"']],['e',['API BTC','API EUE / NUE',x('وصلات بريميوم','Premium connection','پەیوەستکەری پرێمیەم')]]],['cn','it','de','ae','sa'],[
+ [x('أنابيب تغليف','Casing','کەیسینگ'),'لتبطين وحماية الآبار','Well lining and protection','API 5CT','بۆ ڕووپۆشکردن و پاراستنی بیرەکان'],
+ [x('أنابيب إنتاج','Tubing','تیوبینگ'),'لنقل النفط والغاز من البئر','Production string inside the well','API 5CT','بۆ گواستنەوەی نەوت و گاز لە بیرەوە'],
+ [x('أنابيب حفر','Drill pipe','بۆری هەڵکەندن'),'مع وصلات أداة','With tool joints','API 5DP','لەگەڵ پەیوەستکەری ئامێر'],
+ [x('وصلات وقطع قصيرة','Couplings & pup joints','پەیوەستکەر و پارچەی کورت'),'لإكمال خطوط الآبار','To complete well strings','API 5CT','بۆ تەواوکردنی هێڵی بیرەکان']]],
+['me','M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',['المحامل ونقل الحركة','Bearings & power transmission','بێرینگ و گواستنەوەی جووڵە'],[['s',['up to 50 mm','50–150 mm','150–500 mm','500 mm+']]],['de','it','cn','tr'],[
+ [x('محامل كروية','Ball bearings','بێرینگی تۆپی'),'للمحركات والمضخات','Motors, pumps, fans','ISO 15 / ISO 492','بۆ مۆتۆر و پەمپ'],
+ [x('محامل أسطوانية ومخروطية','Roller & taper bearings','بێرینگی ڕۆڵەر'),'للأحمال الثقيلة','Heavy radial and axial loads','ISO 355','بۆ بارگەی قورس'],
+ [x('علب تروس','Gearboxes','گێربۆکس'),'تروس حلزونية ودودية','Helical, bevel and worm','AGMA / ISO 6336','گێری لوولپێچ و کرمی'],
+ [x('وصلات ميكانيكية','Couplings','پەیوەستکەری میکانیکی'),'مرنة وصلبة','Flexible, jaw, gear, disc','ISO 14691','نەرم و ڕەق'],
+ [x('سيور وجنازير','Belts & chains','قایش و زنجیر'),'سيور V وجنازير نقل','V-belts, timing belts, roller chains','ISO 4184 / ISO 606','قایشی V و زنجیری گواستنەوە']]],
+['me','M4 18h10M4 14h10l3-3h3M14 14v4M7 10V6h4v4',['الهيدروليك والهواء','Hydraulics & pneumatics','هایدرۆلیک و هەوا'],[['r',['up to 210 bar','210–350 bar','350 bar+']]],['de','it','tr','cn'],[
+ [x('مضخات هيدروليكية','Hydraulic pumps','پەمپی هایدرۆلیکی'),'ترسية ومكبسية','Gear, vane and piston','ISO 4401','گێری و پیستۆنی'],
+ [x('اسطوانات هيدروليكية','Hydraulic cylinders','سیلیندەری هایدرۆلیکی'),'حسب الطلب للمعدات','Custom for equipment','ISO 6020','بەپێی داواکاری بۆ ئامێرەکان'],
+ [x('خراطيم ووصلات','Hoses & fittings','لوولە و پەیوەستکەر'),'ضغط عالي مع التركيب','High-pressure hose assemblies','EN 853 / EN 856 / SAE J517','فشاری بەرز لەگەڵ پەیوەستکەر'],
+ [x('صمامات توجيه','Directional valves','ڤاڵڤی ئاراستە'),'يدوية وكهربائية','Manual and solenoid','ISO 4401 CETOP','دەستی و کارەبایی'],
+ [x('اسطوانات وصمامات هوائية','Pneumatic cylinders & valves','سیلیندەر و ڤاڵڤی هەوایی'),'لخطوط الإنتاج','Automation and production lines','ISO 15552','بۆ هێڵەکانی بەرهەمهێنان']]],
+['me','M4 8h12v8H4zM16 11h4v2h-4M7 8V6h6v2',['المحركات الكهربائية','Electric motors','مۆتۆری کارەبایی'],[['r',['up to 7.5 kW','7.5–75 kW','75–500 kW']],['p',['IE2','IE3','IE4','Ex d']]],['de','it','tr','cn'],[
+ [x('محركات حثية','Induction motors','مۆتۆری ئیندەکشن'),'ثلاثية وأحادية الطور','Three- and single-phase','IEC 60034','سێ قۆناغ و یەک قۆناغ'],
+ [x('محركات مقاومة للانفجار','Explosion-proof motors','مۆتۆری دژە تەقینەوە'),'لمواقع النفط والغاز','Hazardous oil and gas areas','ATEX / IECEx','بۆ شوێنەکانی نەوت و گاز'],
+ [x('محركات بتروس','Gear motors','مۆتۆری گێردار'),'سرعة منخفضة وعزم عالي','Low speed, high torque','IEC 60034','خێرایی کەم و هێزی زۆر'],
+ [x('محركات سيرفو','Servo motors','مۆتۆری سێرڤۆ'),'للتحكم الدقيق','Precise motion control','IEC 60034','بۆ کۆنترۆڵی ورد']]],
+['me','M14 4l6 6-9 9H5v-6z',['العدد والمستهلكات','Tools & consumables','ئامێر و پێداویستی'],[],['de','tr','cn','it'],[
+ [x('عدد كهربائية','Power tools','ئامێری کارەبایی'),'دريلات، صاروخ، مناشير','Drills, grinders, saws','IEC 62841','دریل، گرایندەر، مشار'],
+ [x('عدد يدوية','Hand tools','ئامێری دەستی'),'مفاتيح، عدد عزم، أطقم','Spanners, torque tools, sets','ISO 6789','ئاچار و کۆمەڵە ئامێر'],
+ [x('براغي ومثبتات','Fasteners','بورغی و چەسپێنەر'),'براغي إنشائية وصناعية','Structural and industrial bolts','ISO 898 / ASTM A325','بورغی پیشەسازی و بیناسازی'],
+ [x('مستلزمات لحام','Welding consumables','پێداویستی لەحیم'),'أسلاك وأقطاب','Electrodes and wires','AWS A5.1 / A5.18','وایەر و ئەلیکترۆد'],
+ [x('أقراص قطع وجلخ','Cutting & grinding discs','دیسکی بڕین'),'للحديد والستانلس','For steel and stainless','EN 12413','بۆ ئاسن و ستانلس']]],
+['sp','M3 17h4l3-6h6l3 3h2v3H3zM7 17v2M17 17v2M10 11V7h4',['قطع المعدات الثقيلة','Heavy equipment parts','پارچەی ئامێری قورس'],[['y',[x('حفارات','Excavators','هەڵکەنەر'),x('لوادر','Wheel loaders','لۆدەر'),x('بلدوزرات','Dozers','بڵدۆزەر'),x('كرينات','Cranes','کرێن'),x('قلابات','Dump trucks','قەلاب')]],Q],['cn','tr','de','ae','it'],[
+ [x('قطع المحرك','Engine parts','پارچەی بزوێنەر'),'بساتم، جوانات، طقم تصليح','Pistons, liners, gaskets, overhaul kits','OEM part numbers','پیستۆن، جوان، کیتی چاککردنەوە'],
+ [x('الجنزير والعجلات','Undercarriage','ژێرەوەی ئامێر'),'جنازير، بكرات، أسنان','Track chains, rollers, sprockets, shoes','OEM part numbers','زنجیر، ڕۆڵەر، ددانە'],
+ [x('قطع هيدروليك','Hydraulic parts','پارچەی هایدرۆلیک'),'مضخات، موتورات، أختام','Main pumps, travel motors, seal kits','OEM part numbers','پەمپ، مۆتۆر، سیل'],
+ [x('فلاتر','Filters','فلتەر'),'زيت، وقود، هواء، هيدروليك','Oil, fuel, air, hydraulic','ISO 4548 / ISO 5011','زەیت، سووتەمەنی، هەوا'],
+ [x('أسنان وشفرات','Ground engaging tools','ددان و تیغ'),'أسنان جرافة وحواف قطع','Bucket teeth, adapters, cutting edges','OEM part numbers','ددانی سەتڵ و لێواری بڕین']]],
+['sp','M3 14h18v4H3zM5 14l2-5h10l2 5M7 18v2M17 18v2',['قطع الشاحنات والمركبات','Truck & vehicle parts','پارچەی بارهەڵگر و ئۆتۆمبێل'],[['y',[x('شاحنات','Trucks','بارهەڵگر'),x('بيك أب','Pickups','پیکاپ'),x('باصات','Buses','پاس')]],Q],['cn','tr','de','ae'],[
+ [x('المحرك والتيربو','Engine & turbo','بزوێنەر و تووربۆ'),'تيربو، بخاخات، قطع محرك','Turbochargers, injectors, engine parts','OEM part numbers','تووربۆ، ئینجێکتەر'],
+ [x('البريكات والكلج','Brakes & clutch','بریک و کلەچ'),'فحمات، طبول، كلج كامل','Pads, drums, clutch kits','ECE R90','فەحمە، تەپڵ، کلەچ'],
+ [x('التعليق والتوجيه','Suspension & steering','هەڵواسین و ستێرینگ'),'نوابض، مساعدات، أذرع','Springs, shock absorbers, arms','OEM part numbers','سپرینگ، ئەمۆرتیزەر'],
+ [x('الكهرباء','Electrical parts','پارچەی کارەبا'),'سلف، دينمو، حساسات','Starters, alternators, sensors','OEM part numbers','سەلف، داینەمۆ، هەستەوەر'],
+ [x('إطارات','Tyres','تایە'),'للشاحنات والمعدات','Truck and OTR tyres','ECE R54 / ISO 4250','بۆ بارهەڵگر و ئامێر']]],
+['sp','M3 8h14v10H3zM17 11h4v4h-4M8 12h4',['قطع المولدات','Generator spare parts','پارچەی مۆلیدە'],[Q],['gb','it','tr','cn','ae'],[
+ [x('فلاتر وطقم صيانة','Filters & service kits','فلتەر و کیتی چاکسازی'),'للصيانة الدورية','For scheduled maintenance','OEM part numbers','بۆ چاکسازی خولی'],
+ [x('منظمات وكنترول','AVR & controllers','AVR و کۆنترۆڵەر'),'منظم جهد ولوحات تشغيل','Voltage regulators, control modules','OEM part numbers','ڕێکخەری ڤۆڵتیە و تابلۆ'],
+ [x('بخاخات ومضخات وقود','Injectors & fuel pumps','ئینجێکتەر و پەمپی سووتەمەنی'),'لمحركات الديزل','For diesel engines','OEM part numbers','بۆ بزوێنەری دیزڵ'],
+ [x('رادييترات وتبريد','Radiators & cooling','ڕادیەیتەر و ساردکەرەوە'),'رادييترات ومراوح','Radiators, fans, hoses','OEM part numbers','ڕادیەیتەر و پانکە'],
+ [x('قطع الدينمو','Alternator parts','پارچەی داینەمۆ'),'ملفات، دايودات، محامل','Windings, diodes, bearings','OEM part numbers','وایەر، دایۆد، بێرینگ']]],
+['sp','M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 9v3l2 2',['قطع المضخات والضواغط','Pump & compressor parts','پارچەی پەمپ و کۆمپرێسەر'],[Q],['de','it','cn','tr'],[
+ [x('أختام ميكانيكية','Mechanical seals','سیلی میکانیکی'),'مفردة ومزدوجة','Single and double seals','API 682 / EN 12756','تاک و دووانە'],
+ [x('دفاعات وحلقات','Impellers & wear rings','ئیمپێلەر و ئەڵقە'),'حسب الموديل','Model-specific','OEM part numbers','بەپێی مۆدێل'],
+ [x('طقم صيانة ضواغط','Compressor service kits','کیتی چاکسازی کۆمپرێسەر'),'فواصل زيت، فلاتر هواء وزيت','Air/oil separators, filters','OEM part numbers','جیاکەرەوەی زەیت و فلتەر'],
+ [x('طقم صمامات وحشوات','Valve & gasket kits','کیتی ڤاڵڤ و گاسکێت'),'للضواغط المكبسية والمضخات','For piston compressors and pumps','OEM part numbers','بۆ کۆمپرێسەر و پەمپ']]]);
+const ORG={'Valves':'it de us jp es kr in cn tr','Pipes':'de jp it kr in cn tr ae sa','Flanges & fittings':'it de es kr in cn tr','Gaskets & bolting':'de us gb it in cn','Pumps':'de dk ch it us jp es cn','Safety equipment':'de us gb se fr cn tr my','Steel & sections':'tr ae sa kr in cn','Power & site equipment':'gb de it us jp tr cn','Lifting equipment':'de at fi it jp kr cn tr','Insulation & waterproofing':'dk pl de tr ae cn','Scaffolding & formwork':'de at es tr cn','Cables':'it fr de tr kr sa ae cn','Transformers':'de it tr kr in sa cn','Switchgear & panels':'de fr ch it tr kr ae cn','Protection devices':'de fr ch jp kr tr cn','Lighting':'nl de it tr cn my','Solar energy':'cn de kr in vn my th','Instrumentation':'de ch us jp gb it cn','Testing & laboratory':'de us gb jp it cn','Industrial automation':'de ch jp us fr it cn','Compressors & air':'se de it us jp tr cn','HVAC':'us jp kr it tr ae th cn','OCTG — casing & tubing':'us jp it de ae sa in cn','Bearings & power transmission':'se de jp us it cn','Hydraulics & pneumatics':'de jp it us tr cn','Electric motors':'de ch it se jp tr cn','Tools & consumables':'de jp us it tr cn','Heavy equipment parts':'us jp kr se de tr ae cn','Truck & vehicle parts':'de se jp kr tr ae cn','Generator spare parts':'gb us it jp tr ae cn','Pump & compressor parts':'de dk se it us tr cn'};
+SUB.forEach(sb=>{const o=ORG[sb[2][1]];if(o)sb[4]=o.split(' ')});
+const HOT=['OCTG — casing & tubing','Solar energy','Power & site equipment','Cables','Transformers','HVAC','Heavy equipment parts','Truck & vehicle parts','Valves'].map(n=>SUB.findIndex(s=>s[2][1]===n)).filter(i=>i>=0);
+const LI={ar:0,en:1,ku:2};
+const UI={ar:['الكتالوج','كل البلدان','نوع','قسم','اختار المواصفات اللي تريدها','بلد المنشأ','المعيار','اطلب عرض سعر','ما لكينا منتج بهذا البحث. أرسل طلبك وإحنا ندوّر عليه.','رجوع','نتائج البحث','الأكثر طلباً بالعراق','طلب خاص','التفاصيل','الكمية','الاسم','ما لكيت اللي تريده؟','اكتب طلبك بالضبط بكلماتك، وإحنا ندوّر عليه.','اكتب طلبك'],en:['Catalog','All countries','types','sections','Pick the options you need','Origin','Standard','Request a quote','No product matches. Send your request and we will find it.','Back','Search results','Most requested in Iraq','Custom request','Details','Quantity','Name','Can’t find what you need?','Describe exactly what you need in your own words and we will source it.','Write your request'],ku:['کاتالۆگ','هەموو وڵاتەکان','جۆر','بەش','ئەو تایبەتمەندیانە هەڵبژێرە کە دەتەوێت','وڵاتی بنەچە','ستاندارد','داوای نرخ بکە','هیچ بەرهەمێک نەدۆزرایەوە. داواکارییەکەت بنێرە.','گەڕانەوە','ئەنجامی گەڕان','زۆرترین داواکراو لە عێراق','داواکاری تایبەت','وردەکاری','بڕ','ناو','ئەوەی دەتەوێت نەتدۆزییەوە؟','بە وشەی خۆت بنووسە چیت پێویستە، ئێمە بۆت دەدۆزینەوە.','داواکارییەکەت بنووسە']};
+const sel={};let vc='',vs=-1;
+const ol=(o,i)=>Array.isArray(o)?o[i]:o;const he=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const ico=(d,sz)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="#f28c28" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const dsc=(t,i)=>i===0?t[1]:i===2?(t[4]||t[2]):t[2];
+function card(si,ti,ov){const i=LI[lang],u=UI[lang],sb=SUB[si],t=sb[5][ti],key=si+'-'+ti,s=sel[key]||{};
+const lines=sb[3].map((g,gi)=>s[gi]!=null?GL[g[0]][i]+': '+ol(g[1][s[gi]],i):null).filter(Boolean);const oc=s.o||ov;
+const msg='MAWRID — '+u[7]+'\n'+sb[2][i]+' › '+t[0][i]+(lines.length?'\n'+lines.join('\n'):'')+(oc?'\n'+u[5]+': '+C[oc][i]:'');
+return '<article class="pc"><div class="hd2"><div class="ic">'+ico(sb[1],30)+'</div><div><h3>'+he(t[0][i])+'</h3><span class="sec2">'+he(S[sb[0]][0][i])+' › '+he(sb[2][i])+'</span></div></div>'
++'<p style="margin:0;font-size:15px">'+he(dsc(t,i))+'</p><div class="lb">'+u[6]+'</div><p class="spec">'+he(t[3])+'</p>'
++(sb[3].length?'<p class="sec2" style="margin:0">'+u[4]+'</p>':'')
++sb[3].map((g,gi)=>'<div class="lb">'+GL[g[0]][i]+'</div><div class="tags opt" role="group" aria-label="'+he(GL[g[0]][i])+'">'+g[1].map((o,oi)=>'<button type="button" data-sk="'+key+'" data-g="'+gi+'" data-o="'+oi+'" aria-pressed="'+(s[gi]===oi)+'">'+he(ol(o,i))+'</button>').join('')+'</div>').join('')
++'<div class="lb">'+u[5]+'</div><div class="tags opt" role="group">'+sb[4].map(c=>'<button type="button" data-sk="'+key+'" data-g="o" data-o="'+c+'" aria-pressed="'+(oc===c)+'">'+C[c][i]+'</button>').join('')+'</div>'
++'<button type="button" class="btn btn-or" data-qd="'+key+'">'+u[7]+(lines.length||oc?' ('+(lines.length+(oc?1:0))+')':'')+'</button></article>';}
+function summ(key){const i=LI[lang],u=UI[lang],ov=document.getElementById('k-o').value;if(key.startsWith('c|')){const si=+key.slice(2);return si>=0?SUB[si][2][i]:u[12]}const[si,ti]=key.split('-').map(Number),sb=SUB[si],t=sb[5][ti],s=sel[key]||{},oc=s.o||ov;
+return [sb[2][i]+' › '+t[0][i]].concat(sb[3].map((g,gi)=>s[gi]!=null?GL[g[0]][i]+': '+ol(g[1][s[gi]],i):null).filter(Boolean),oc?[u[5]+': '+C[oc][i]]:[]).join('\n')}
+let qk='';function qmsg(){const u=UI[lang],v=id=>document.getElementById(id).value.trim();const t=document.getElementById('qd-txt').value.trim();
+const m='MAWRID — '+u[7]+'\n'+(t||summ(qk))+(v('qd-qty')?'\n'+u[14]+': '+v('qd-qty'):'')+(v('qd-nm')?'\n'+u[15]+': '+v('qd-nm'):'');document.getElementById('qd-wa').href='https://wa.me/9647760945429?text='+encodeURIComponent(m)}
+function openQ(k){qk=k;const ta=document.getElementById('qd-txt');ta.value=summ(k)+'\n';document.getElementById('qd-qty').value='';qmsg();const d=document.getElementById('qd');try{d.showModal()}catch(e){d.setAttribute('open','')}ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}
+['qd-txt','qd-qty','qd-nm'].forEach(id=>document.getElementById(id).addEventListener('input',qmsg));
+const cust=si=>'<article class="pc cust"><h3>'+UI[lang][16]+'</h3><p class="sec2" style="margin:0">'+UI[lang][17]+'</p><button type="button" class="btn btn-or" data-qd="c|'+si+'">'+UI[lang][18]+'</button></article>';
+function cat(){const i=LI[lang],u=UI[lang],ko=document.getElementById('k-o'),ov=ko.value;
+ko.innerHTML='<option value="">'+u[1]+'</option>'+Object.entries(C).map(([k,v])=>'<option value="'+k+'">'+v[i]+'</option>').join('');ko.value=ov;
+const q=document.getElementById('k-q').value.trim().toLowerCase(),okS=si=>!ov||SUB[si][4].includes(ov),g=document.getElementById('k-g'),cr=document.getElementById('k-c'),n=document.getElementById('k-n');
+const crumb=[['',u[0]]];if(vc)crumb.push([vc,S[vc][0][i]]);if(vs>=0)crumb.push([vc+'|'+vs,SUB[vs][2][i]]);
+cr.innerHTML=q?'<span>'+u[10]+'</span>':crumb.map((c,ci)=>ci<crumb.length-1?'<button type="button" data-nav="'+c[0]+'">'+he(c[1])+'</button><span aria-hidden="true"> › </span>':'<span aria-current="page">'+he(c[1])+'</span>').join('');
+if(q){const hits=[];SUB.forEach((sb,si)=>{if(!okS(si))return;sb[5].forEach((t,ti)=>{if(JSON.stringify([sb[2],t]).toLowerCase().includes(q))hits.push([si,ti])})});
+n.textContent=hits.length+' '+u[2];g.className='cat';g.innerHTML=hits.map(([si,ti])=>card(si,ti,ov)).join('')+cust(-1);return}
+if(vs>=0){const sb=SUB[vs];n.textContent=sb[5].length+' '+u[2];g.className='cat';g.innerHTML=(okS(vs)?sb[5].map((t,ti)=>card(vs,ti,ov)).join(''):'')+cust(vs);return}
+if(vc){const subs=SUB.map((sb,si)=>[sb,si]).filter(([sb,si])=>sb[0]===vc&&okS(si));n.textContent=subs.length+' '+u[3];g.className='tiles';
+g.innerHTML=subs.map(([sb,si])=>'<button type="button" class="tile" data-nav="'+vc+'|'+si+'"><span class="ic">'+ico(sb[1],30)+'</span><b>'+he(sb[2][i])+'</b>'+(HOT.includes(si)?'<span class="hot">'+u[11]+'</span>':'')+'<span>'+sb[5].length+' '+u[2]+' · '+sb[5].slice(0,3).map(t=>he(t[0][i])).join('، ')+'…</span></button>').join('')||'<p class="cnt">'+u[8]+'</p>';return}
+n.textContent='';g.className='tiles';g.innerHTML=Object.entries(S).map(([k,v])=>{const subs=SUB.filter((sb,si)=>sb[0]===k&&okS(si));const nt=subs.reduce((a,sb)=>a+sb[5].length,0);
+return '<button type="button" class="tile big" data-nav="'+k+'"><span class="ic">'+ico(v[1],36)+'</span><b>'+he(v[0][i])+'</b><span>'+subs.length+' '+u[3]+' · '+nt+' '+u[2]+'</span><span>'+subs.map(sb=>he(sb[2][i])).join(' · ')+'</span></button>'}).join('')+'<h2 class="hot-h">'+u[11]+'</h2>'+HOT.filter(okS).map(si=>{const sb=SUB[si];return '<button type="button" class="tile" data-nav="'+sb[0]+'|'+si+'"><span class="ic">'+ico(sb[1],30)+'</span><b>'+he(sb[2][i])+'</b><span>'+he(S[sb[0]][0][i])+' · '+sb[5].length+' '+u[2]+'</span><span class="hot">'+u[11]+'</span></button>'}).join('');}
+function go(v){if(v===''){vc='';vs=-1}else if(v.includes('|')){const[a,b]=v.split('|');vc=a;vs=+b}else{vc=v;vs=-1}cat();document.getElementById('p-catalog').scrollIntoView({block:'start'});}
+document.getElementById('p-catalog').addEventListener('click',e=>{const nv=e.target.closest('[data-nav]');if(nv){go(nv.dataset.nav);return}
+const qb=e.target.closest('[data-qd]');if(qb){openQ(qb.dataset.qd);return}
+const b=e.target.closest('button[data-sk][data-g]');if(!b)return;const k=b.dataset.sk,gk=b.dataset.g,o=gk==='o'?b.dataset.o:+b.dataset.o,s=sel[k]||(sel[k]={});s[gk]=s[gk]===o?null:o;const y=window.scrollY;cat();window.scrollTo(0,y);
+const nb=document.querySelector('button[data-sk="'+k+'"][data-g="'+gk+'"][data-o="'+b.dataset.o+'"]');if(nb)nb.focus({preventScroll:true});});
+['k-q','k-o'].forEach(id=>document.getElementById(id).addEventListener('input',cat));
+function route(){let h=location.hash.slice(1);if(!pages.includes(h))h='home';
+pages.forEach(p=>document.getElementById('p-'+p).hidden=p!==h);
+document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+const fw=document.querySelector('.fwa');if(fw){let sx=0,sy=0,ox=0,oy=0,moved=false,act=false;
+const place=(x,y)=>{const w=fw.offsetWidth,h=fw.offsetHeight;x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(6,Math.min(innerHeight-h-6,y));fw.style.left=x+'px';fw.style.top=y+'px';fw.style.right='auto';fw.style.bottom='auto';return[x,y]};
+try{const p=JSON.parse(localStorage.getItem('mw-wa')||'null');if(p)place(p[0]*innerWidth,p[1]*innerHeight)}catch(e){}
+fw.addEventListener('pointerdown',e=>{act=true;moved=false;sx=e.clientX;sy=e.clientY;const r=fw.getBoundingClientRect();ox=r.left;oy=r.top;try{fw.setPointerCapture(e.pointerId)}catch(_){}});
+fw.addEventListener('pointermove',e=>{if(!act)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;fw.classList.add('drag');place(ox+dx,oy+dy)});
+const end=()=>{if(!act)return;act=false;fw.classList.remove('drag');if(moved){const r=fw.getBoundingClientRect();try{localStorage.setItem('mw-wa',JSON.stringify([r.left/innerWidth,r.top/innerHeight]))}catch(_){}}};
+fw.addEventListener('pointerup',end);fw.addEventListener('pointercancel',end);
+fw.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
+fw.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('resize',()=>{const r=fw.getBoundingClientRect();if(fw.style.left)place(r.left,r.top)});}
+const hdr=document.querySelector('header'),mb=document.querySelector('.mb');if(mb){mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});document.getElementById('mnav').addEventListener('click',e=>{if(e.target.closest('a')){hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
+const L={ar:['طلب عرض سعر','الاسم','الشركة','الهاتف','المدينة','القطاع','المادة والمواصفات','الكمية','موعد التسليم','بلد المنشأ'],en:['Quote request','Name','Company','Phone','City','Sector','Item & specs','Quantity','Delivery date','Origin'],ku:['داوای نرخ','ناو','کۆمپانیا','مۆبایل','شار','کەرت','کاڵا و تایبەتمەندی','بڕ','کاتی گەیاندن','بنەچە']};
+const v=id=>document.getElementById(id).value.trim();
+function build(){const s=document.getElementById('f-sec');const f=[v('f-name'),v('f-co'),v('f-ph'),v('f-city'),s.options[s.selectedIndex].textContent,v('f-items'),v('f-qty'),v('f-date'),v('f-org')];
+const l=L[lang];let t='MAWRID — '+l[0]+'\n';f.forEach((x,i)=>{if(x)t+='\n'+l[i+1]+': '+x});
+document.getElementById('qtxt').textContent=t;document.getElementById('qwa').href='https://wa.me/9647760945429?text='+encodeURIComponent(t);document.getElementById('qout').hidden=false;return t;}
+document.getElementById('qf').addEventListener('submit',ev=>{ev.preventDefault();const ok=v('f-name')&&v('f-ph')&&v('f-items');document.getElementById('qerr').hidden=!!ok;if(ok){build();document.getElementById('qout').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+document.getElementById('qcp').addEventListener('click',async()=>{const b=document.getElementById('qcp');try{await navigator.clipboard.writeText(document.getElementById('qtxt').textContent);b.textContent='✓'}catch(e){b.textContent='—'}setTimeout(()=>{b.innerHTML=lang==='ar'?b.dataset.ar:T[lang].fc},1500)});
+let saved='ar';try{saved=localStorage.getItem('mw-lang')||'ar'}catch(e){}
+route();cat();if(saved!=='ar'&&T[saved])setLang(saved);
+}
+</script>
+</body>
+</html>
